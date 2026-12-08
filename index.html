@@ -73,7 +73,7 @@
   <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Brand Identity -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-3 shrink-0">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 shrink-0">
           <i data-lucide="brain-circuit" class="w-5 h-5"></i>
         </div>
@@ -82,39 +82,67 @@
             <span class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">
               LeoAiMindSet
             </span>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">
+            <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">
               55 商業思維引擎
             </span>
           </div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">
-            語意商業診斷 × 視覺策略畫布 × 行動路線圖
-          </p>
+          <p class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400">賦能 55 種商業思維 AI 決策平台</p>
         </div>
       </div>
 
-      <!-- Navigation Tabs -->
-      <nav class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto">
+      <!-- Center Navigation Tabs -->
+      <nav class="flex items-center gap-1 p-1 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto">
         <button type="button" id="nav-diagnosis" onclick="switchTab('diagnosis')" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm whitespace-nowrap">
-          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
           <span>AI 策略診斷室</span>
         </button>
         <button type="button" id="nav-library" onclick="switchTab('library')" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
-          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
           <span>55 思維模型庫</span>
-          <span class="px-1.5 py-0.2 text-[10px] rounded-full bg-indigo-100 dark:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300">55</span>
         </button>
         <button type="button" id="nav-history" onclick="switchTab('history')" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
-          <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+          <i data-lucide="folder-kanban" class="w-3.5 h-3.5"></i>
           <span>策略檔案庫</span>
-          <span id="history-count-badge" class="px-1.5 py-0.2 text-[10px] rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">0</span>
+          <span id="history-count-badge" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-300">0</span>
         </button>
       </nav>
 
-      <!-- Dark Mode Toggle -->
-      <button type="button" onclick="toggleTheme()" aria-label="切換深淺色模式" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors shrink-0">
-        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
-        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-      </button>
+      <!-- Cloud Sync Status, Member Auth & Dark Mode Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="cloud-sync-badge" title="資料儲存狀態" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
+          <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="cloud-sync-text">連線初始化</span>
+        </div>
+
+        <!-- Guest Auth Buttons -->
+        <div id="auth-guest-actions" class="flex items-center gap-1.5">
+          <button type="button" onclick="openAuthModal('login')" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            登入
+          </button>
+          <button type="button" onclick="openAuthModal('register')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/20 transition-colors">
+            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+            <span>免費註冊</span>
+          </button>
+        </div>
+
+        <!-- Signed-in Member Badge -->
+        <div id="auth-member-badge" class="hidden items-center gap-2 pl-2 pr-1.5 py-1 rounded-xl bg-indigo-50/90 dark:bg-indigo-950/70 border border-indigo-200/80 dark:border-indigo-800">
+          <div id="member-avatar-initial" class="w-6 h-6 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+            U
+          </div>
+          <span id="member-display-name" class="text-xs font-bold text-indigo-950 dark:text-indigo-200 max-w-[110px] truncate">
+            會員
+          </span>
+          <button type="button" onclick="handleSignOut()" title="登出帳號" class="px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-rose-600 dark:text-slate-300 dark:hover:text-rose-400 hover:bg-white/80 dark:hover:bg-slate-900 transition-colors">
+            登出
+          </button>
+        </div>
+
+        <button type="button" onclick="toggleTheme()" aria-label="切換深淺色模式" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors shrink-0">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -409,19 +437,53 @@
     <!-- ========================================================= -->
     <section id="tab-history" class="hidden space-y-6">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
+        <div class="space-y-1">
           <h2 class="text-xl font-extrabold flex items-center gap-2">
-            <i data-lucide="archive" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
-            <span>本次工作階段策略檔案庫</span>
+            <i data-lucide="cloud" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+            <span>雲端策略檔案庫（Firebase 即時同步）</span>
           </h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            自動保存您生成的每一份視覺商業策略報告，隨時點擊載入對照不同思維模型的切入視角。
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            自動將您生成的策略報告與行動 KPI 勾選進度同步至雲端資料庫，登入會員帳號即可跨裝置永久保存。
+          </p>
+          <p id="cloud-user-id-display" class="text-[11px] font-mono text-slate-400 dark:text-slate-500 pt-0.5">
+            雲端工作區身分驗證中...
           </p>
         </div>
-        <button type="button" onclick="switchTab('diagnosis')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors self-start sm:self-auto">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>新增策略分析</span>
-        </button>
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button type="button" id="history-register-cta" onclick="openAuthModal('register')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>註冊帳號永久保存</span>
+          </button>
+          <button type="button" onclick="switchTab('diagnosis')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>新增策略分析</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Firestore Rules Setup Helper (Shown gracefully only if Firestore rules block access) -->
+      <div id="firestore-rules-helper" class="hidden bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 rounded-2xl p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-bold text-sm">
+            <i data-lucide="info" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0"></i>
+            <span>目前已自動啟用「本地安全儲存」（若需開啟 Firebase 跨裝置雲端同步，請更新 Firestore 規則）</span>
+          </div>
+          <button type="button" onclick="copyFirestoreRules()" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white transition-colors">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>一鍵複製 Firestore 規則</span>
+          </button>
+        </div>
+        <p class="text-xs text-amber-800/90 dark:text-amber-300/90 leading-relaxed">
+          請前往 <strong>Firebase Console → Firestore Database → 規則 (Rules)</strong>，貼上以下規則並點擊「發布」即可解除權限限制：
+        </p>
+        <pre id="firestore-rules-snippet" class="text-[11px] font-mono bg-white/90 dark:bg-slate-950/80 text-slate-800 dark:text-slate-200 p-3 rounded-xl border border-amber-200/80 dark:border-amber-800/60 overflow-x-auto">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /artifacts/{appId}/users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}</pre>
       </div>
 
       <div id="history-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -429,74 +491,165 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- MODAL: Model Detail & Dual-View Concept Diagram Viewer    -->
+  <!-- MODAL: 55 Business Models Concept Diagram & Detail Modal  -->
   <!-- ========================================================= -->
   <div id="model-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden my-auto">
-      <!-- Modal Header -->
-      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span id="modal-model-id" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-600 text-white"></span>
-          <h3 id="modal-model-title" class="text-lg sm:text-xl font-extrabold"></h3>
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-model-id" class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400"></span>
+          <h3 id="modal-model-title" class="text-lg sm:text-xl font-extrabold mt-0.5"></h3>
         </div>
-        <button type="button" onclick="closeModelModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button type="button" onclick="closeModelModal()" aria-label="關閉視窗" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <!-- Modal Body -->
-      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
-        <!-- Dual View Switcher Bar -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-100 dark:bg-slate-800/80 p-3 rounded-xl">
-          <span class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-            <i data-lucide="layers" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
-            <span>基礎概念範例圖視角切換：</span>
-          </span>
-          <div class="inline-flex rounded-lg bg-white dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-700 self-start sm:self-auto">
-            <button type="button" id="btn-diagram-framework" onclick="setModalDiagramMode('framework')" class="px-3 py-1.5 rounded-md text-xs font-bold bg-indigo-600 text-white transition-all">
-              📐 結構框架圖
-            </button>
-            <button type="button" id="btn-diagram-example" onclick="setModalDiagramMode('example')" class="px-3 py-1.5 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all">
-              💡 白話案例圖
-            </button>
-          </div>
-        </div>
-
-        <!-- Enlarged SVG Concept Diagram -->
-        <div id="modal-diagram-container" class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 p-4"></div>
-
-        <!-- Plain Analogy Callout -->
-        <div class="p-4 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 space-y-1">
-          <div class="text-xs font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
-            <i data-lucide="lightbulb" class="w-4 h-4"></i>
-            <span>一句話白話圖解</span>
-          </div>
-          <p id="modal-model-analogy" class="text-sm text-amber-950 dark:text-amber-100 leading-relaxed"></p>
-        </div>
-
-        <!-- Core Logic & Use Cases -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1.5">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">底層商業邏輯</div>
-            <p id="modal-model-desc" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1.5">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">最佳適用情境</div>
-            <p id="modal-model-usecase" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
-          </div>
+      <!-- Diagram View Mode Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800/60 p-2 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+        <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 pl-1">切換圖解視角：</span>
+        <div class="inline-flex rounded-lg bg-white dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-700">
+          <button type="button" id="btn-diagram-framework" onclick="setModalDiagramMode('framework')" class="px-3 py-1.5 rounded-md text-xs font-bold bg-indigo-600 text-white transition-all">
+            📐 結構框架圖
+          </button>
+          <button type="button" id="btn-diagram-example" onclick="setModalDiagramMode('example')" class="px-3 py-1.5 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all">
+            💡 白話案例圖
+          </button>
         </div>
       </div>
 
-      <!-- Modal Footer -->
-      <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 flex flex-wrap items-center justify-end gap-3">
-        <button type="button" onclick="closeModelModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
-          關閉視窗
+      <div id="modal-diagram-container" class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800"></div>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 text-amber-950 dark:text-amber-200">
+          <strong class="block font-bold mb-1">💡 一句話白話比喻：</strong>
+          <span id="modal-model-analogy"></span>
+        </div>
+        <div>
+          <strong class="text-slate-800 dark:text-slate-200">核心商業邏輯：</strong>
+          <p id="modal-model-desc" class="text-slate-600 dark:text-slate-400 mt-1 leading-relaxed"></p>
+        </div>
+        <div>
+          <strong class="text-slate-800 dark:text-slate-200">最佳實戰適用場景：</strong>
+          <p id="modal-model-usecase" class="text-slate-600 dark:text-slate-400 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <button type="button" onclick="closeModelModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+          關閉
         </button>
-        <button type="button" id="modal-apply-btn" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-colors">
+        <button type="button" id="modal-apply-btn" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white">
+          立即套用此模型分析
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: Member Registration & Login (Firebase Auth)        -->
+  <!-- ========================================================= -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden my-auto">
+      <!-- Top Gradient Banner -->
+      <div class="relative bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-700 px-6 py-5 text-white">
+        <button type="button" onclick="closeAuthModal()" aria-label="關閉視窗" class="absolute right-4 top-4 p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <div class="flex items-center gap-2.5 mb-1">
+          <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center">
+            <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+          </div>
+          <span class="font-extrabold text-base tracking-tight">LeoAiMindSet 會員中心</span>
+        </div>
+        <p id="auth-modal-subtitle" class="text-xs text-indigo-100 leading-relaxed">
+          建立專屬商業決策帳號，跨裝置同步您的 55 種思維策略圖譜與 KPI 執行進度。
+        </p>
+      </div>
+
+      <!-- Auth Mode Tabs -->
+      <div class="px-6 pt-5">
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700">
+          <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all">
+            註冊新帳號
+          </button>
+          <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all">
+            會員登入
+          </button>
+        </div>
+      </div>
+
+      <!-- Auth Form Body -->
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="p-6 space-y-4">
+        <!-- Inline Error / Info Alert Box -->
+        <div id="auth-feedback-box" class="hidden rounded-xl p-3 text-xs font-semibold leading-relaxed"></div>
+
+        <!-- Register-Only Field: 姓名 (Name) -->
+        <div id="auth-field-name" class="space-y-1.5">
+          <label for="auth-name-input" class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+            姓名 <span class="text-rose-500">*</span>
+          </label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="auth-name-input" required placeholder="請輸入您的姓名（例如：王小明 / Leo）" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Email Input: EMAIL -->
+        <div class="space-y-1.5">
+          <label for="auth-email-input" class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+            EMAIL <span class="text-rose-500">*</span>
+          </label>
+          <div class="relative">
+            <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="email" id="auth-email-input" required placeholder="name@example.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Password Input: 密碼 (With Show/Hide Toggle Icon) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="auth-password-input" class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+              密碼（至少 6 個字元） <span class="text-rose-500">*</span>
+            </label>
+            <button type="button" id="btn-forgot-password" onclick="handleForgotPassword()" class="hidden text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+              忘記密碼？
+            </button>
+          </div>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="password" id="auth-password-input" required minlength="6" placeholder="請輸入 6 碼以上密碼" class="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button type="button" id="toggle-password-btn" onclick="togglePasswordVisibility('auth-password-input')" aria-label="顯示密碼" title="顯示密碼" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-200/60 dark:hover:bg-slate-700/60 transition-colors">
+              <i id="icon-password-show" data-lucide="eye" class="w-4 h-4"></i>
+              <i id="icon-password-hide" data-lucide="eye-off" class="w-4 h-4 hidden"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-md shadow-indigo-500/25 transition-all flex items-center justify-center gap-2">
           <i data-lucide="sparkles" class="w-4 h-4"></i>
-          <span>套用此模型診斷我的問題</span>
+          <span id="auth-submit-text">立即建立會員帳號</span>
         </button>
-      </div>
+
+        <!-- Divider -->
+        <div class="relative flex items-center py-1">
+          <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+          <span class="shrink mx-3 text-[11px] font-medium text-slate-400">或使用 Google 帳號快速繼續</span>
+          <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+        </div>
+
+        <!-- Google Sign-In Button -->
+        <button type="button" onclick="handleGoogleSignIn()" class="w-full py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24">
+            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.6 2.8C6.1 7.2 8.8 5 12 5z"/>
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/>
+            <path fill="#FBBC05" d="M5.2 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 8.9 0 11.1 0 13.5s.6 4.6 1.6 6.5l3.6-2.8z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.2 0-5.9-2.2-6.8-5.1l-3.6 2.8C3.5 21.4 7.4 24 12 24z"/>
+          </svg>
+          <span>使用 Google 帳號一鍵註冊 / 登入</span>
+        </button>
+      </form>
     </div>
   </div>
 
@@ -1113,7 +1266,10 @@
       mindmapZoom: 1,
       history: [],
       modalModelId: null,
-      modalDiagramMode: 'framework'
+      modalDiagramMode: 'framework',
+      cloudUser: null,
+      cloudReady: false,
+      pendingDeleteUid: null
     };
 
     // ---------------------------------------------------------
@@ -1734,6 +1890,7 @@
 
       return {
         uid: Date.now() + '-' + model.id,
+        createdAt: Date.now(),
         timestamp: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }),
         problem,
         industry,
@@ -1838,11 +1995,16 @@
       if (saveToHistory) {
         const existsIdx = appState.history.findIndex((h) => h.model.id === report.model.id && h.problem === report.problem);
         if (existsIdx >= 0) {
+          report.uid = appState.history[existsIdx].uid;
+          report.createdAt = appState.history[existsIdx].createdAt || Date.now();
           appState.history[existsIdx] = report;
         } else {
           appState.history.unshift(report);
         }
         document.getElementById('history-count-badge').textContent = appState.history.length;
+        if (window.cloudStore) {
+          window.cloudStore.saveReport(report);
+        }
       }
 
       document.getElementById('active-model-badge').textContent = `${report.model.code} 推薦策略模型`;
@@ -2021,44 +2183,50 @@
       if (!appState.currentReport) return;
       appState.currentReport.actions[idx].done = !appState.currentReport.actions[idx].done;
       renderActionRoadmap(appState.currentReport);
+      if (window.cloudStore) {
+        window.cloudStore.saveReport(appState.currentReport, true);
+      }
     }
 
     function renderRisksAndAdvice(report) {
       const container = document.getElementById('risk-warnings-container');
       container.innerHTML = report.risks.map((r) => `
-        <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/60 space-y-1">
-          <div class="text-xs font-bold text-rose-800 dark:text-rose-300">${r.title}</div>
-          <p class="text-xs text-rose-950/80 dark:text-rose-200/80 leading-relaxed">${r.desc}</p>
+        <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900/60 space-y-1">
+          <h4 class="text-xs font-extrabold text-rose-800 dark:text-rose-300">${escapeHtml(r.title)}</h4>
+          <p class="text-xs text-rose-900/80 dark:text-rose-200/80 leading-relaxed">${escapeHtml(r.desc)}</p>
         </div>
       `).join('');
       document.getElementById('advisor-tip-text').textContent = report.advisorTip;
     }
 
+    function openActiveModelConcept() {
+      if (!appState.currentReport) return;
+      openModelModal(appState.currentReport.model.id, 'framework');
+    }
+
     // ---------------------------------------------------------
-    // 7. 55 Models Library & Dual-Mode Detail Modal
+    // 7. 55 Business Models Library & Dual-View Concept Modal
     // ---------------------------------------------------------
     function initLibraryAndSelectors() {
-      // Populate override dropdown
-      const select = document.getElementById('param-model-override');
-      BUSINESS_MODELS.forEach((m) => {
-        const opt = document.createElement('option');
-        opt.value = m.id;
-        opt.textContent = `${m.code} ${m.name} (${m.category})`;
-        select.appendChild(opt);
-      });
+      const overrideSelect = document.getElementById('param-model-override');
+      if (overrideSelect) {
+        overrideSelect.innerHTML = `<option value="auto">✨ AI 智能語意推薦 (Top 3)</option>` +
+          BUSINESS_MODELS.map((m) => `<option value="${m.id}">${m.code} ${m.name}（${m.category}）</option>`).join('');
+      }
 
-      // Category pills
       const catContainer = document.getElementById('category-filters');
-      catContainer.innerHTML = CATEGORIES.map((cat) => {
-        const active = appState.selectedCategory === cat;
-        return `
-          <button type="button" onclick="selectCategory('${cat}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${active ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'}">
-            ${cat}
-          </button>
-        `;
-      }).join('');
+      if (catContainer) {
+        catContainer.innerHTML = CATEGORIES.map((cat) => {
+          const isSelected = appState.selectedCategory === cat;
+          return `
+            <button type="button" onclick="selectCategory('${cat}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${isSelected ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'}">
+              ${cat}
+            </button>
+          `;
+        }).join('');
+      }
 
-      renderModelsGrid();
+      filterLibrary();
     }
 
     function selectCategory(cat) {
@@ -2067,28 +2235,27 @@
     }
 
     function filterLibrary() {
-      appState.searchQuery = document.getElementById('library-search').value.trim().toLowerCase();
-      renderModelsGrid();
-    }
+      const searchInput = document.getElementById('library-search');
+      appState.searchQuery = searchInput ? searchInput.value.trim().toLowerCase() : '';
 
-    function renderModelsGrid() {
-      const grid = document.getElementById('models-grid');
       const filtered = BUSINESS_MODELS.filter((m) => {
-        const matchCat = appState.selectedCategory.startsWith('全部') || m.category === appState.selectedCategory;
-        const q = appState.searchQuery;
-        const matchSearch = !q ||
-          m.name.toLowerCase().includes(q) ||
-          m.en.toLowerCase().includes(q) ||
-          m.code.toLowerCase().includes(q) ||
-          m.analogy.toLowerCase().includes(q) ||
-          m.keywords.some((k) => k.toLowerCase().includes(q));
-        return matchCat && matchSearch;
+        const matchCat = appState.selectedCategory === '全部 (55)' || m.category === appState.selectedCategory;
+        const matchQuery = !appState.searchQuery ||
+          m.name.toLowerCase().includes(appState.searchQuery) ||
+          m.en.toLowerCase().includes(appState.searchQuery) ||
+          m.code.toLowerCase().includes(appState.searchQuery) ||
+          m.analogy.toLowerCase().includes(appState.searchQuery) ||
+          m.keywords.some((k) => k.toLowerCase().includes(appState.searchQuery));
+        return matchCat && matchQuery;
       });
+
+      const grid = document.getElementById('models-grid');
+      if (!grid) return;
 
       if (filtered.length === 0) {
         grid.innerHTML = `
           <div class="col-span-full text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-            <p class="text-sm font-semibold text-slate-500">找不到符合條件的商業思維模型，請嘗試其他關鍵字。</p>
+            <p class="text-sm text-slate-500">找不到符合「${escapeHtml(appState.searchQuery)}」的商業思維模型，請嘗試其他關鍵字。</p>
           </div>
         `;
         return;
@@ -2097,50 +2264,39 @@
       grid.innerHTML = filtered.map((m) => `
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between gap-4">
           <div class="space-y-3">
-            <!-- Top Badge Row -->
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
                 ${m.code} • ${m.category}
               </span>
               <button type="button" onclick="openModelModal(${m.id}, 'example')" class="text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:underline">
                 💡 看白話案例圖
               </button>
             </div>
-
-            <!-- Title -->
             <div>
               <h3 class="font-extrabold text-base text-slate-900 dark:text-white">${m.name}</h3>
               <p class="text-xs text-slate-400">${m.en}</p>
             </div>
 
-            <!-- Embedded Concept Diagram SVG -->
-            <div onclick="openModelModal(${m.id}, 'framework')" class="cursor-pointer rounded-xl overflow-hidden hover:opacity-95 transition-opacity" title="點擊放大與切換白話案例圖">
+            <!-- Interactive Concept Diagram Preview -->
+            <div onclick="openModelModal(${m.id}, 'framework')" title="點擊放大檢視結構與白話案例雙視角" class="cursor-pointer rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-700/80 hover:ring-2 hover:ring-indigo-500/40 transition-all">
               ${renderConceptDiagramSVG(m, 'framework', false)}
             </div>
 
-            <!-- One-sentence Plain Analogy -->
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl">
-              <span class="font-bold text-amber-600 dark:text-amber-400">白話圖解：</span>${m.analogy}
+            <p class="text-xs text-slate-600 dark:text-slate-300 bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/50 rounded-xl p-2.5 leading-relaxed">
+              💡 ${escapeHtml(m.analogy)}
             </p>
           </div>
 
-          <!-- Action Buttons -->
-          <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <button type="button" onclick="openModelModal(${m.id}, 'framework')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
-              模型詳情與案例
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <button type="button" onclick="openModelModal(${m.id}, 'framework')" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+              放大詳情圖解
             </button>
-            <button type="button" onclick="applyModelDirectly(${m.id})" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
+            <button type="button" onclick="applyModelDirectly(${m.id})" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
               套用分析 →
             </button>
           </div>
         </div>
       `).join('');
-    }
-
-    function openActiveModelConcept() {
-      if (appState.currentReport && appState.currentReport.model) {
-        openModelModal(appState.currentReport.model.id, 'framework');
-      }
     }
 
     function openModelModal(modelId, defaultMode = 'framework') {
@@ -2213,7 +2369,7 @@
       if (appState.history.length === 0) {
         container.innerHTML = `
           <div class="col-span-full text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
-            <p class="text-sm text-slate-500">目前尚無歷史策略檔案，請前往「AI 策略診斷室」生成您的第一份報告！</p>
+            <p class="text-sm text-slate-500">目前雲端檔案庫尚無策略報告，請前往「AI 策略診斷室」生成您的第一份報告！</p>
           </div>
         `;
         return;
@@ -2221,6 +2377,7 @@
 
       container.innerHTML = appState.history.map((h, idx) => {
         const doneCount = h.actions.filter((a) => a.done).length;
+        const isConfirmingDelete = appState.pendingDeleteUid === h.uid;
         return `
           <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-4">
             <div class="space-y-2">
@@ -2228,14 +2385,28 @@
                 <span class="px-2.5 py-0.5 rounded-full font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
                   ${h.model.code} ${h.model.name}
                 </span>
-                <span class="text-slate-400">生成時間 ${h.timestamp}</span>
+                <span class="text-slate-400">儲存時間 ${h.timestamp}</span>
               </div>
               <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 line-clamp-2">${escapeHtml(h.problem)}</p>
               <div class="text-xs text-slate-500">
                 產業：${h.industry} • 行動進度：${doneCount}/${h.actions.length}
               </div>
             </div>
-            <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-1.5">
+                ${isConfirmingDelete ? `
+                  <button type="button" onclick="confirmDeleteHistory('${h.uid}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white transition-colors">
+                    確認刪除
+                  </button>
+                  <button type="button" onclick="cancelDeleteHistory()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
+                    取消
+                  </button>
+                ` : `
+                  <button type="button" onclick="requestDeleteHistory('${h.uid}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/50 transition-colors">
+                    刪除
+                  </button>
+                `}
+              </div>
               <button type="button" onclick="loadHistoryItem(${idx})" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
                 載入檢視圖譜
               </button>
@@ -2245,13 +2416,43 @@
       }).join('');
     }
 
+    function requestDeleteHistory(uid) {
+      appState.pendingDeleteUid = uid;
+      renderHistoryList();
+    }
+
+    function cancelDeleteHistory() {
+      appState.pendingDeleteUid = null;
+      renderHistoryList();
+    }
+
+    function confirmDeleteHistory(uid) {
+      appState.pendingDeleteUid = null;
+      appState.history = appState.history.filter((item) => item.uid !== uid);
+      document.getElementById('history-count-badge').textContent = appState.history.length;
+      renderHistoryList();
+      if (window.cloudStore) {
+        window.cloudStore.deleteReport(uid);
+      }
+      showToast('已從雲端策略檔案庫移除該筆報告', 'info');
+    }
+
     function loadHistoryItem(idx) {
       const item = appState.history[idx];
       if (!item) return;
       switchTab('diagnosis');
       document.getElementById('problem-input').value = item.problem;
+      document.getElementById('param-industry').value = item.industry;
+      document.getElementById('param-audience').value = item.audience;
+      document.getElementById('param-depth').value = item.depth;
+      const ranked = rankModelsForProblem(item.problem, item.industry, item.audience, item.model.id);
+      appState.recommendations = ranked;
+      appState.diagnosisSummary = buildDiagnosisSummary(item.problem, item.industry, item.audience, ranked[0]);
+      renderRecommendations(ranked);
       applyAnalysisResult(item, false);
-      showToast(`已載入【${item.model.name}】歷史策略檔案`, 'info');
+      document.getElementById('recommendations-section').classList.remove('hidden');
+      document.getElementById('result-canvas-section').classList.remove('hidden');
+      showToast(`已從雲端載入【${item.model.name}】策略檔案`, 'info');
     }
 
     function generateMarkdownText(report) {
@@ -2310,27 +2511,560 @@
     }
 
     // ---------------------------------------------------------
-    // 9. Initialize App & Load Live Showcase on Window Load
+    // 9. Auth Modal UI Controllers
     // ---------------------------------------------------------
-    window.onload = function () {
+    let currentAuthMode = 'register';
+
+    function openAuthModal(mode = 'register') {
+      switchAuthTab(mode);
+      hideAuthFeedback();
+      const modal = document.getElementById('auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthTab(mode) {
+      currentAuthMode = mode;
+      hideAuthFeedback();
+      const tabReg = document.getElementById('auth-tab-register');
+      const tabLogin = document.getElementById('auth-tab-login');
+      const fieldName = document.getElementById('auth-field-name');
+      const nameInput = document.getElementById('auth-name-input');
+      const forgotBtn = document.getElementById('btn-forgot-password');
+      const submitText = document.getElementById('auth-submit-text');
+
+      if (mode === 'register') {
+        tabReg.className = 'py-2 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all';
+        tabLogin.className = 'py-2 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all';
+        fieldName.classList.remove('hidden');
+        nameInput.required = true;
+        forgotBtn.classList.add('hidden');
+        submitText.textContent = '立即建立會員帳號';
+      } else {
+        tabLogin.className = 'py-2 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition-all';
+        tabReg.className = 'py-2 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all';
+        fieldName.classList.add('hidden');
+        nameInput.required = false;
+        forgotBtn.classList.remove('hidden');
+        submitText.textContent = '登入我的雲端工作區';
+      }
+    }
+
+    function togglePasswordVisibility(inputId) {
+      const input = document.getElementById(inputId);
+      const showIcon = document.getElementById('icon-password-show');
+      const hideIcon = document.getElementById('icon-password-hide');
+      const toggleBtn = document.getElementById('toggle-password-btn');
+      if (!input) return;
+
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+
+      if (showIcon && hideIcon) {
+        showIcon.classList.toggle('hidden', isHidden);
+        hideIcon.classList.toggle('hidden', !isHidden);
+      }
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-label', isHidden ? '隱藏密碼' : '顯示密碼');
+        toggleBtn.setAttribute('title', isHidden ? '隱藏密碼' : '顯示密碼');
+      }
+    }
+
+    function showAuthFeedback(msg, type = 'error') {
+      const box = document.getElementById('auth-feedback-box');
+      if (!box) return;
+      box.className = type === 'success'
+        ? 'rounded-xl p-3 text-xs font-semibold leading-relaxed bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800'
+        : 'rounded-xl p-3 text-xs font-semibold leading-relaxed bg-rose-50 text-rose-800 border border-rose-200 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800';
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function hideAuthFeedback() {
+      const box = document.getElementById('auth-feedback-box');
+      if (box) box.classList.add('hidden');
+    }
+
+    async function handleAuthSubmit(event) {
+      event.preventDefault();
+      hideAuthFeedback();
+
+      const email = document.getElementById('auth-email-input').value.trim();
+      const password = document.getElementById('auth-password-input').value;
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      if (currentAuthMode === 'register') {
+        const displayName = document.getElementById('auth-name-input').value.trim();
+
+        if (!displayName) {
+          showAuthFeedback('請輸入您的姓名！');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        try {
+          await window.cloudStore.registerWithEmail(email, password, displayName);
+          closeAuthModal();
+          document.getElementById('auth-form').reset();
+          showToast(`歡迎加入 LeoAiMindSet，${displayName}！帳號已註冊並開啟雲端同步`, 'success');
+        } catch (err) {
+          showAuthFeedback(err.message || '註冊失敗，請稍後再試');
+        } finally {
+          submitBtn.disabled = false;
+        }
+      } else {
+        submitBtn.disabled = true;
+        try {
+          const user = await window.cloudStore.loginWithEmail(email, password);
+          closeAuthModal();
+          document.getElementById('auth-form').reset();
+          showToast(`歡迎回來，${user.displayName || email}！`, 'success');
+        } catch (err) {
+          showAuthFeedback(err.message || '登入失敗，請檢查帳號密碼');
+        } finally {
+          submitBtn.disabled = false;
+        }
+      }
+    }
+
+    async function handleGoogleSignIn() {
+      hideAuthFeedback();
+      try {
+        const user = await window.cloudStore.loginWithGoogle();
+        closeAuthModal();
+        showToast(`已透過 Google 帳號登入：${user.displayName || user.email}`, 'success');
+      } catch (err) {
+        showAuthFeedback(err.message || 'Google 登入未完成');
+      }
+    }
+
+    async function handleForgotPassword() {
+      const email = document.getElementById('auth-email-input').value.trim();
+      if (!email) {
+        showAuthFeedback('請先在上方輸入您的電子信箱，再點擊「忘記密碼？」');
+        document.getElementById('auth-email-input').focus();
+        return;
+      }
+      try {
+        await window.cloudStore.resetPassword(email);
+        showAuthFeedback(`已發送密碼重設信件至 ${email}，請至信箱查收！`, 'success');
+      } catch (err) {
+        showAuthFeedback(err.message || '無法發送重設信件，請確認信箱是否正確');
+      }
+    }
+
+    async function handleSignOut() {
+      try {
+        await window.cloudStore.logout();
+        showToast('已登出會員帳號，目前切換為訪客模式', 'info');
+      } catch (err) {
+        showToast('登出時發生異常，請重試', 'warning');
+      }
+    }
+
+    function copyFirestoreRules() {
+      const snippet = document.getElementById('firestore-rules-snippet')?.textContent || '';
+      if (!snippet) return;
+      const textarea = document.createElement('textarea');
+      textarea.value = snippet;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製 Firestore 安全性規則！請貼上至 Firebase Console 發布', 'success');
+      } catch (err) {
+        showToast('複製失敗，請手動選取上方程式碼複製', 'warning');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ---------------------------------------------------------
+    // 10. Initialize App & Load Live Showcase on Window Load
+    // ---------------------------------------------------------
+    window.onload = async function () {
       initLibraryAndSelectors();
       if (window.lucide) {
         lucide.createIcons();
       }
-      // Pre-load SaaS showcase so Preview immediately displays full interactive results
-      const preset = SCENARIO_PRESETS.saas;
-      document.getElementById('problem-input').value = preset.problem;
-      document.getElementById('param-industry').value = preset.industry;
-      document.getElementById('param-audience').value = preset.audience;
-      document.getElementById('param-depth').value = preset.depth;
-      const ranked = rankModelsForProblem(preset.problem, preset.industry, preset.audience, 'auto');
-      appState.recommendations = ranked;
-      appState.diagnosisSummary = buildDiagnosisSummary(preset.problem, preset.industry, preset.audience, ranked[0]);
-      renderRecommendations(ranked);
-      const report = generateStrategyReport(ranked[0].model, preset.problem, preset.industry, preset.audience, preset.depth);
-      applyAnalysisResult(report, true);
-      document.getElementById('recommendations-section').classList.remove('hidden');
-      document.getElementById('result-canvas-section').classList.remove('hidden');
+      if (window.cloudStore) {
+        await window.cloudStore.init();
+      }
+    };
+  </script>
+
+  <!-- Firebase v11 SDK Integration (Auth + Firestore + Local Fallback) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      onAuthStateChanged,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      updateProfile,
+      GoogleAuthProvider,
+      signInWithPopup,
+      sendPasswordResetEmail,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      deleteDoc,
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBKRIMfMlu91GdMwLiolbRcEjMBL8YT-FU",
+      authDomain: "leoaimindset.firebaseapp.com",
+      projectId: "leoaimindset",
+      storageBucket: "leoaimindset.firebasestorage.app",
+      messagingSenderId: "1062313273599",
+      appId: "1:1062313273599:web:7eb5fde6969e2a8e4404ca",
+      measurementId: "G-DGTX7T6S58"
+    };
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'leoaimindset-app';
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let unsubscribeStrategies = null;
+    let firestorePermissionBlocked = false;
+
+    const LOCAL_STORAGE_KEY_PREFIX = 'leoaimindset_strategies_';
+
+    function getLocalStorageKey(uid) {
+      return `${LOCAL_STORAGE_KEY_PREFIX}${uid || 'guest'}`;
+    }
+
+    function loadLocalStrategies(uid) {
+      try {
+        const raw = localStorage.getItem(getLocalStorageKey(uid));
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalStrategies(uid, list) {
+      try {
+        localStorage.setItem(getLocalStorageKey(uid), JSON.stringify(list || []));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function hydrateHistoryFromLocal(uid) {
+      const localList = loadLocalStrategies(uid);
+      if (localList.length > 0 && appState.history.length === 0) {
+        appState.history = localList;
+        const badge = document.getElementById('history-count-badge');
+        if (badge) badge.textContent = localList.length;
+        if (appState.activeTab === 'history') {
+          renderHistoryList();
+        }
+      }
+    }
+
+    function translateFirebaseError(error) {
+      const code = error?.code || '';
+      const map = {
+        'auth/email-already-in-use': '此電子信箱已被註冊，請直接切換至「會員登入」分頁登入！',
+        'auth/invalid-email': '電子信箱格式不正確，請重新檢查。',
+        'auth/weak-password': '密碼強度不足，請設定至少 6 個字元的密碼。',
+        'auth/user-not-found': '找不到此電子信箱對應的帳號，請先註冊新帳號。',
+        'auth/wrong-password': '密碼輸入錯誤，請再試一次或點擊「忘記密碼？」。',
+        'auth/invalid-credential': '帳號或密碼不正確，請重新確認後再試。',
+        'auth/too-many-requests': '嘗試次數過多，帳號已暫時保護鎖定，請稍後再試。',
+        'auth/popup-closed-by-user': '已關閉 Google 登入視窗。',
+        'auth/operation-not-allowed': '請先在 Firebase Console > Authentication > Sign-in method 中啟用「電子郵件/密碼」與「Google」登入方式。',
+        'auth/unauthorized-domain': '目前預覽網域尚未加入 Firebase Authentication 授權網域清單，建議先使用上方「EMAIL 註冊 / 登入」測試。'
+      };
+      return map[code] || `驗證訊息：${error?.message || '操作未完成，請稍後再試'}`;
+    }
+
+    function updateSyncBadge(status, label) {
+      const dot = document.getElementById('cloud-sync-dot');
+      const text = document.getElementById('cloud-sync-text');
+      if (!dot || !text) return;
+      const dotColors = {
+        connected: 'w-2 h-2 rounded-full bg-emerald-400',
+        local: 'w-2 h-2 rounded-full bg-indigo-400',
+        syncing: 'w-2 h-2 rounded-full bg-amber-400 animate-pulse',
+        error: 'w-2 h-2 rounded-full bg-rose-500'
+      };
+      dot.className = dotColors[status] || dotColors.syncing;
+      text.textContent = label;
+    }
+
+    function handleFirestorePermissionFallback() {
+      firestorePermissionBlocked = true;
+      updateSyncBadge('local', '本地已安全儲存');
+      const helper = document.getElementById('firestore-rules-helper');
+      if (helper) {
+        helper.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+      hydrateHistoryFromLocal(currentUser?.uid || 'guest');
+    }
+
+    function updateMemberAuthUI(user) {
+      const guestActions = document.getElementById('auth-guest-actions');
+      const memberBadge = document.getElementById('auth-member-badge');
+      const memberNameEl = document.getElementById('member-display-name');
+      const memberAvatarEl = document.getElementById('member-avatar-initial');
+      const uidDisplay = document.getElementById('cloud-user-id-display');
+      const historyCta = document.getElementById('history-register-cta');
+
+      const isRegisteredMember = user && !user.isAnonymous;
+
+      if (isRegisteredMember) {
+        const displayName = user.displayName || (user.email ? user.email.split('@')[0] : '尊榮會員');
+        if (guestActions) guestActions.classList.add('hidden');
+        if (memberBadge) {
+          memberBadge.classList.remove('hidden');
+          memberBadge.classList.add('flex');
+        }
+        if (memberNameEl) memberNameEl.textContent = displayName;
+        if (memberAvatarEl) memberAvatarEl.textContent = displayName.charAt(0).toUpperCase();
+        if (uidDisplay) uidDisplay.textContent = `已登入會員：${displayName}（${user.email || 'Google 帳號'}）`;
+        if (historyCta) historyCta.classList.add('hidden');
+      } else {
+        if (guestActions) guestActions.classList.remove('hidden');
+        if (memberBadge) {
+          memberBadge.classList.add('hidden');
+          memberBadge.classList.remove('flex');
+        }
+        if (uidDisplay) {
+          uidDisplay.textContent = user
+            ? `工作區識別碼：${user.uid}（註冊會員即可跨裝置同步策略檔案）`
+            : '本地工作區模式（點擊右上角「免費註冊」即可開啟雲端同步）';
+        }
+        if (historyCta) historyCta.classList.remove('hidden');
+      }
+    }
+
+    function subscribeUserStrategies(userId) {
+      if (unsubscribeStrategies) {
+        unsubscribeStrategies();
+        unsubscribeStrategies = null;
+      }
+      hydrateHistoryFromLocal(userId);
+      if (!db || !userId) return;
+
+      const strategiesCol = collection(db, 'artifacts', appId, 'users', userId, 'strategies');
+      unsubscribeStrategies = onSnapshot(
+        strategiesCol,
+        (snapshot) => {
+          firestorePermissionBlocked = false;
+          const helper = document.getElementById('firestore-rules-helper');
+          if (helper) helper.classList.add('hidden');
+
+          const cloudItems = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            if (data && data.model && data.problem) {
+              cloudItems.push({
+                ...data,
+                uid: docSnap.id
+              });
+            }
+          });
+          cloudItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          appState.history = cloudItems;
+          saveLocalStrategies(userId, cloudItems);
+          const badge = document.getElementById('history-count-badge');
+          if (badge) badge.textContent = cloudItems.length;
+          if (appState.activeTab === 'history') {
+            renderHistoryList();
+          }
+          updateSyncBadge('connected', '雲端已同步');
+        },
+        (error) => {
+          if (error?.code === 'permission-denied') {
+            handleFirestorePermissionFallback();
+          } else {
+            updateSyncBadge('local', '本地已安全儲存');
+          }
+        }
+      );
+    }
+
+    window.cloudStore = {
+      async init() {
+        hydrateHistoryFromLocal('guest');
+        try {
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          onAuthStateChanged(auth, async (user) => {
+            if (user) {
+              currentUser = user;
+              appState.cloudUser = user;
+              appState.cloudReady = true;
+              updateMemberAuthUI(user);
+              updateSyncBadge('connected', user.isAnonymous ? '訪客雲端同步' : '會員雲端已同步');
+              subscribeUserStrategies(user.uid);
+            } else {
+              try {
+                await signInAnonymously(auth);
+              } catch (anonErr) {
+                currentUser = null;
+                updateMemberAuthUI(null);
+                updateSyncBadge('local', '本地已安全儲存');
+                hydrateHistoryFromLocal('guest');
+              }
+            }
+          });
+        } catch (err) {
+          updateMemberAuthUI(null);
+          updateSyncBadge('local', '本地已安全儲存');
+        }
+      },
+
+      async registerWithEmail(email, password, displayName) {
+        if (!auth) throw new Error('驗證服務尚未就緒');
+        try {
+          const credential = await createUserWithEmailAndPassword(auth, email, password);
+          await updateProfile(credential.user, { displayName });
+          currentUser = credential.user;
+          updateMemberAuthUI(credential.user);
+          if (db && !firestorePermissionBlocked) {
+            try {
+              const profileRef = doc(db, 'artifacts', appId, 'users', credential.user.uid, 'profile', 'info');
+              await setDoc(profileRef, {
+                name: displayName,
+                email,
+                createdAt: Date.now()
+              }, { merge: true });
+            } catch (profileErr) {
+              if (profileErr?.code === 'permission-denied') {
+                handleFirestorePermissionFallback();
+              }
+            }
+          }
+          return credential.user;
+        } catch (err) {
+          throw new Error(translateFirebaseError(err));
+        }
+      },
+
+      async loginWithEmail(email, password) {
+        if (!auth) throw new Error('驗證服務尚未就緒');
+        try {
+          const credential = await signInWithEmailAndPassword(auth, email, password);
+          return credential.user;
+        } catch (err) {
+          throw new Error(translateFirebaseError(err));
+        }
+      },
+
+      async loginWithGoogle() {
+        if (!auth) throw new Error('驗證服務尚未就緒');
+        try {
+          const provider = new GoogleAuthProvider();
+          const credential = await signInWithPopup(auth, provider);
+          if (db && credential.user && !firestorePermissionBlocked) {
+            try {
+              const profileRef = doc(db, 'artifacts', appId, 'users', credential.user.uid, 'profile', 'info');
+              await setDoc(profileRef, {
+                name: credential.user.displayName || 'Google 會員',
+                email: credential.user.email || '',
+                lastLoginAt: Date.now()
+              }, { merge: true });
+            } catch (profileErr) {
+              if (profileErr?.code === 'permission-denied') {
+                handleFirestorePermissionFallback();
+              }
+            }
+          }
+          return credential.user;
+        } catch (err) {
+          throw new Error(translateFirebaseError(err));
+        }
+      },
+
+      async resetPassword(email) {
+        if (!auth) throw new Error('驗證服務尚未就緒');
+        try {
+          await sendPasswordResetEmail(auth, email);
+        } catch (err) {
+          throw new Error(translateFirebaseError(err));
+        }
+      },
+
+      async logout() {
+        if (!auth) return;
+        await signOut(auth);
+        appState.history = [];
+        const badge = document.getElementById('history-count-badge');
+        if (badge) badge.textContent = '0';
+      },
+
+      async saveReport(report, silent = false) {
+        const uidKey = currentUser?.uid || 'guest';
+        saveLocalStrategies(uidKey, appState.history);
+
+        if (!db || !currentUser || firestorePermissionBlocked) {
+          updateSyncBadge('local', '本地已安全儲存');
+          return;
+        }
+        try {
+          if (!silent) updateSyncBadge('syncing', '儲存至雲端...');
+          const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'strategies', String(report.uid));
+          await setDoc(docRef, {
+            uid: String(report.uid),
+            createdAt: report.createdAt || Date.now(),
+            timestamp: report.timestamp,
+            problem: report.problem,
+            industry: report.industry,
+            audience: report.audience,
+            depth: report.depth,
+            model: report.model,
+            canvasBlocks: report.canvasBlocks,
+            actions: report.actions,
+            risks: report.risks,
+            advisorTip: report.advisorTip
+          }, { merge: true });
+          updateSyncBadge('connected', currentUser.isAnonymous ? '訪客雲端同步' : '會員雲端已同步');
+        } catch (err) {
+          if (err?.code === 'permission-denied') {
+            handleFirestorePermissionFallback();
+          } else {
+            updateSyncBadge('local', '本地已安全儲存');
+          }
+        }
+      },
+
+      async deleteReport(uid) {
+        const uidKey = currentUser?.uid || 'guest';
+        saveLocalStrategies(uidKey, appState.history);
+
+        if (!db || !currentUser || firestorePermissionBlocked) return;
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'strategies', String(uid));
+          await deleteDoc(docRef);
+        } catch (err) {
+          if (err?.code === 'permission-denied') {
+            handleFirestorePermissionFallback();
+          }
+        }
+      }
     };
   </script>
 </body>

@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeoAiMindSet — 賦能 55 種商業思維 AI 決策平台</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter + Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.6);
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 shrink-0">
+          <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">
+              LeoAiMindSet
+            </span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">
+              55 商業思維引擎
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">
+            語意商業診斷 × 視覺策略畫布 × 行動路線圖
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center bg-slate-100 dark:bg-slate-800/90 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70 overflow-x-auto">
+        <button type="button" id="nav-diagnosis" onclick="switchTab('diagnosis')" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm whitespace-nowrap">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>AI 策略診斷室</span>
+        </button>
+        <button type="button" id="nav-library" onclick="switchTab('library')" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          <span>55 思維模型庫</span>
+          <span class="px-1.5 py-0.2 text-[10px] rounded-full bg-indigo-100 dark:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300">55</span>
+        </button>
+        <button type="button" id="nav-history" onclick="switchTab('history')" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap">
+          <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+          <span>策略檔案庫</span>
+          <span id="history-count-badge" class="px-1.5 py-0.2 text-[10px] rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">0</span>
+        </button>
+      </nav>
+
+      <!-- Dark Mode Toggle -->
+      <button type="button" onclick="toggleTheme()" aria-label="切換深淺色模式" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors shrink-0">
+        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: AI 策略診斷室 (AI Strategy Diagnosis Room)         -->
+    <!-- ========================================================= -->
+    <section id="tab-diagnosis" class="space-y-6">
+      <!-- Hero Overview Card -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 shadow-lg border border-indigo-500/20 no-print">
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
+        <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-indigo-200 text-xs font-medium border border-white/10">
+              <i data-lucide="cpu" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span>一鍵語意診斷 • 精準匹配 55 種經典商業框架</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              把複雜商業難題，轉化為清晰的結構化行動藍圖
+            </h1>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              用自然語言描述您面臨的營運瓶頸、產品轉型或市場競爭難題，系統將自動診斷核心維度、匹配最佳商業思維模型，並生成可執行的視覺策略畫布與心智圖。
+            </p>
+          </div>
+          <div class="flex flex-wrap sm:flex-nowrap gap-3 shrink-0">
+            <button type="button" onclick="switchTab('library')" class="bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl p-3.5 text-center min-w-[105px] transition-all cursor-pointer">
+              <div class="text-2xl font-extrabold text-amber-300">55</div>
+              <div class="text-xs text-slate-300 mt-0.5">瀏覽模型圖庫 ↗</div>
+            </button>
+            <button type="button" onclick="switchTab('library')" class="bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl p-3.5 text-center min-w-[105px] transition-all cursor-pointer">
+              <div class="text-2xl font-extrabold text-indigo-300">14</div>
+              <div class="text-xs text-slate-300 mt-0.5">專屬視覺拓撲</div>
+            </button>
+            <button type="button" onclick="document.getElementById('result-canvas-section')?.scrollIntoView({ behavior: 'smooth' })" class="bg-white/10 hover:bg-white/20 border border-white/15 rounded-xl p-3.5 text-center min-w-[105px] transition-all cursor-pointer">
+              <div class="text-2xl font-extrabold text-emerald-300">KPI</div>
+              <div class="text-xs text-slate-300 mt-0.5">檢視實戰圖譜 ↓</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input & Business Parameters Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5 no-print">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+            <i data-lucide="message-square-plus" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+            <span>第一步：輸入商業情境與業務參數</span>
+          </h2>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs text-slate-500 dark:text-slate-400 mr-1">快速帶入情境：</span>
+            <button type="button" onclick="applyPreset('saas')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/70 dark:hover:bg-indigo-900 text-indigo-700 dark:text-indigo-300 transition-colors">
+              SaaS 客戶流失
+            </button>
+            <button type="button" onclick="applyPreset('redocean')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/70 dark:hover:bg-emerald-900 text-emerald-700 dark:text-emerald-300 transition-colors">
+              紅海市場突圍
+            </button>
+            <button type="button" onclick="applyPreset('alignment')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/70 dark:hover:bg-amber-900 text-amber-700 dark:text-amber-300 transition-colors">
+              跨部門目標對齊
+            </button>
+            <button type="button" onclick="applyPreset('ai_pivot')" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/70 dark:hover:bg-purple-900 text-purple-700 dark:text-purple-300 transition-colors">
+              企業 AI 轉型
+            </button>
+          </div>
+        </div>
+
+        <!-- Problem Description -->
+        <div>
+          <label for="problem-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+            商業問題 / 專案卡關點 / 產品需求描述
+          </label>
+          <textarea id="problem-input" rows="3" placeholder="例如：我們是一款 B2B 專案協作 SaaS，近期發現免費試用註冊率不錯，但第 14 天付費轉換率只有 3.2%，客戶反映功能太複雜不知從何下手..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"></textarea>
+        </div>
+
+        <!-- Custom Parameters Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label for="param-industry" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">產業別</label>
+            <select id="param-industry" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="B2B SaaS / 雲端軟體">B2B SaaS / 雲端軟體</option>
+              <option value="電子商務 / 零售消費">電子商務 / 零售消費</option>
+              <option value="連鎖餐飲 / 實體服務">連鎖餐飲 / 實體服務</option>
+              <option value="智慧製造 / 供應鏈">智慧製造 / 供應鏈</option>
+              <option value="金融科技 / 專業顧問">金融科技 / 專業顧問</option>
+              <option value="教育科技 / 內容媒體">教育科技 / 內容媒體</option>
+            </select>
+          </div>
+          <div>
+            <label for="param-audience" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">目標客群 / 利害關係人</label>
+            <select id="param-audience" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="中小企業決策者與團隊主管">中小企業決策者與團隊主管</option>
+              <option value="Z世代與千禧年數位消費者">Z世代與千禧年數位消費者</option>
+              <option value="大型企業採購與 IT 部門">大型企業採購與 IT 部門</option>
+              <option value="內部跨職能研發與營運團隊">內部跨職能研發與營運團隊</option>
+              <option value="高淨值家庭與專業人士">高淨值家庭與專業人士</option>
+            </select>
+          </div>
+          <div>
+            <label for="param-depth" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">分析輸出深度</label>
+            <select id="param-depth" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="標準實戰（策略畫布 + 行動 KPI）">標準實戰（策略畫布 + 行動 KPI）</option>
+              <option value="精簡速覽（高管一頁式重點）">精簡速覽（高管一頁式重點）</option>
+              <option value="深度顧問級（含風險盲點與破局實驗）">深度顧問級（含風險盲點與破局實驗）</option>
+            </select>
+          </div>
+          <div>
+            <label for="param-model-override" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">思維模型選擇</label>
+            <select id="param-model-override" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="auto">✨ AI 智能語意推薦 (Top 3)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Submit Row -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i>
+            <span>即時運算引擎：自動生成結構化視覺畫布、SVG 思維心智圖與量化執行指標</span>
+          </p>
+          <button type="button" onclick="runDiagnosis()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-md shadow-indigo-500/25 transition-all cursor-pointer">
+            <i data-lucide="wand-2" class="w-4 h-4"></i>
+            <span>啟動 AI 商業診斷與圖譜生成</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- AI Diagnosis & Top 3 Recommended Models -->
+      <div id="recommendations-section" class="hidden space-y-4 no-print">
+        <div class="bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/70 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="stethoscope" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-sm font-bold text-indigo-950 dark:text-indigo-200">AI 語意診斷摘要</h3>
+            <p id="diagnosis-summary-text" class="text-xs sm:text-sm text-indigo-900/85 dark:text-indigo-300/90 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+              <i data-lucide="award" class="w-4 h-4 text-amber-500"></i>
+              <span>精準推薦 Top 3 商業思維模型（點擊切換策略視角）</span>
+            </h3>
+          </div>
+          <div id="top3-cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- Strategy Canvas & Actionable Outputs -->
+      <div id="result-canvas-section" class="hidden space-y-6">
+        <!-- Active Model Header & Export Toolbar -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="active-model-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/70 dark:text-indigo-300"></span>
+              <span id="active-model-category" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"></span>
+            </div>
+            <h2 id="active-model-title" class="text-xl sm:text-2xl font-extrabold tracking-tight"></h2>
+            <p id="active-model-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button type="button" id="btn-view-concept" onclick="openActiveModelConcept()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/60 dark:hover:bg-amber-900/80 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800 transition-colors">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>檢視基礎範例圖</span>
+            </button>
+            <button type="button" onclick="copyMarkdownReport()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>複製 Markdown</span>
+            </button>
+            <button type="button" onclick="downloadMarkdownReport()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>下載 .md</span>
+            </button>
+            <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <span>列印報告</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Strategy Canvas -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
+              <i data-lucide="kanban-square" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+              <span>結構化視覺商業策略圖譜</span>
+            </h3>
+            <span id="canvas-layout-label" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"></span>
+          </div>
+          <div id="structured-canvas" class="pt-1"></div>
+        </div>
+
+        <!-- Interactive SVG Mind Map -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
+              <i data-lucide="git-fork" class="w-5 h-5 text-violet-600 dark:text-violet-400"></i>
+              <span>互動式商業思維心智圖</span>
+            </h3>
+            <div class="flex items-center gap-1.5 no-print">
+              <button type="button" onclick="adjustMindmapZoom(-0.15)" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold" title="縮小">
+                <i data-lucide="zoom-out" class="w-4 h-4"></i>
+              </button>
+              <span id="mindmap-zoom-label" class="text-xs font-mono px-2 text-slate-500">100%</span>
+              <button type="button" onclick="adjustMindmapZoom(0.15)" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold" title="放大">
+                <i data-lucide="zoom-in" class="w-4 h-4"></i>
+              </button>
+              <button type="button" onclick="resetMindmapZoom()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold">
+                重設
+              </button>
+            </div>
+          </div>
+          <div class="w-full overflow-x-auto rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3">
+            <div id="mindmap-container" class="origin-top-left transition-transform duration-200 min-w-[760px]"></div>
+          </div>
+        </div>
+
+        <!-- Action Roadmap & Risk Warning Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Action Checklist (2 cols) -->
+          <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                <i data-lucide="list-checks" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+                <span>可執行行動路線圖與量化 KPI</span>
+              </h3>
+              <span id="action-progress-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                已完成 0 / 4 項
+              </span>
+            </div>
+            <div id="action-roadmap-list" class="space-y-3"></div>
+          </div>
+
+          <!-- Strategic Blind Spots & Experiments (1 col) -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4 flex flex-col justify-between">
+            <div class="space-y-4">
+              <h3 class="text-base sm:text-lg font-bold flex items-center gap-2 text-rose-600 dark:text-rose-400">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                <span>決策盲點與風險預警</span>
+              </h3>
+              <div id="risk-warnings-container" class="space-y-3"></div>
+            </div>
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-600 dark:text-slate-300 space-y-1">
+                <div class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  <i data-lucide="compass" class="w-3.5 h-3.5 text-indigo-500"></i>
+                  <span>顧問級破局心法</span>
+                </div>
+                <p id="advisor-tip-text" class="leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: 55 思維模型庫 (55 Business Models Library)         -->
+    <!-- ========================================================= -->
+    <section id="tab-library" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center gap-2">
+              <i data-lucide="library" class="w-6 h-6 text-indigo-600 dark:text-indigo-400"></i>
+              <span>55 種經典商業思維模型百科（含專屬概念範例圖）</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              每套模型皆配有專屬視覺結構圖解與白話實戰舉例，點擊圖表可放大切換「結構框架 / 白話案例」雙視角。
+            </p>
+          </div>
+          <!-- Search Box -->
+          <div class="relative w-full md:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="library-search" oninput="filterLibrary()" placeholder="搜尋模型名稱、關鍵字、編號..." class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="category-filters" class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800"></div>
+      </div>
+
+      <!-- 55 Models Grid -->
+      <div id="models-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: 策略檔案庫 (Strategy History Archive)              -->
+    <!-- ========================================================= -->
+    <section id="tab-history" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-extrabold flex items-center gap-2">
+            <i data-lucide="archive" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+            <span>本次工作階段策略檔案庫</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            自動保存您生成的每一份視覺商業策略報告，隨時點擊載入對照不同思維模型的切入視角。
+          </p>
+        </div>
+        <button type="button" onclick="switchTab('diagnosis')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors self-start sm:self-auto">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>新增策略分析</span>
+        </button>
+      </div>
+
+      <div id="history-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: Model Detail & Dual-View Concept Diagram Viewer    -->
+  <!-- ========================================================= -->
+  <div id="model-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-model-id" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-600 text-white"></span>
+          <h3 id="modal-model-title" class="text-lg sm:text-xl font-extrabold"></h3>
+        </div>
+        <button type="button" onclick="closeModelModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+        <!-- Dual View Switcher Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-100 dark:bg-slate-800/80 p-3 rounded-xl">
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+            <span>基礎概念範例圖視角切換：</span>
+          </span>
+          <div class="inline-flex rounded-lg bg-white dark:bg-slate-900 p-1 border border-slate-200 dark:border-slate-700 self-start sm:self-auto">
+            <button type="button" id="btn-diagram-framework" onclick="setModalDiagramMode('framework')" class="px-3 py-1.5 rounded-md text-xs font-bold bg-indigo-600 text-white transition-all">
+              📐 結構框架圖
+            </button>
+            <button type="button" id="btn-diagram-example" onclick="setModalDiagramMode('example')" class="px-3 py-1.5 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all">
+              💡 白話案例圖
+            </button>
+          </div>
+        </div>
+
+        <!-- Enlarged SVG Concept Diagram -->
+        <div id="modal-diagram-container" class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 p-4"></div>
+
+        <!-- Plain Analogy Callout -->
+        <div class="p-4 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 space-y-1">
+          <div class="text-xs font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+            <i data-lucide="lightbulb" class="w-4 h-4"></i>
+            <span>一句話白話圖解</span>
+          </div>
+          <p id="modal-model-analogy" class="text-sm text-amber-950 dark:text-amber-100 leading-relaxed"></p>
+        </div>
+
+        <!-- Core Logic & Use Cases -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">底層商業邏輯</div>
+            <p id="modal-model-desc" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">最佳適用情境</div>
+            <p id="modal-model-usecase" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 flex flex-wrap items-center justify-end gap-3">
+        <button type="button" onclick="closeModelModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          關閉視窗
+        </button>
+        <button type="button" id="modal-apply-btn" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-colors">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>套用此模型診斷我的問題</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION ENGINE                             -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. 55 Classic Business Thinking Models Dataset
+    // ---------------------------------------------------------
+    const BUSINESS_MODELS = [
+      // === 戰略規劃 (1-10) ===
+      {
+        id: 1, code: '#01', category: '戰略規劃', name: 'SWOT 態勢分析矩陣', en: 'SWOT Analysis',
+        diagram: 'matrix', axes: ['內部能力 (優勢/劣勢)', '外部環境 (機會/威脅)'],
+        dims: ['優勢 Strengths', '劣勢 Weaknesses', '機會 Opportunities', '威脅 Threats'],
+        exampleDims: ['自研 AI 演算法領先', '品牌知名度仍低', '企業數位轉型補助', '國際巨頭降價搶市'],
+        analogy: '像體檢報告＋天氣預報：先看自己肌肉夠不夠強（內在），再看外面會不會下雨（外在），決定衝刺或避險。',
+        desc: '透過盤點組織內部的優劣勢與外部市場的機會威脅，推導出 SO 擴張、WO 轉型、ST 抗衡與 WT 防禦四大戰略組合。',
+        usecase: '新產品上市前評估、年度戰略規劃、競品突襲時的快速全局盤點。',
+        keywords: ['優劣勢', '競爭', '評估', '轉型', '年度規劃', '全局']
+      },
+      {
+        id: 2, code: '#02', category: '戰略規劃', name: '波特五力競爭模型', en: 'Porter’s Five Forces',
+        diagram: 'hub', hubCenter: '產業現有競爭者',
+        dims: ['潛在進入者威脅', '替代品威脅', '買方議價能力', '供應商議價能力', '現有同業競爭程度'],
+        exampleDims: ['新創低門檻進入', '免費開源工具替代', '大客戶要求年年降價', '雲端算力廠商漲價', '同業削價搶市'],
+        analogy: '想開手搖飲店前，先看周邊有幾家同業、房東會不會漲租、顧客會不會改喝超商咖啡。',
+        desc: '從五個結構性競爭力量評估一個產業的長期獲利潛力與護城河深度，避免盲目跳入低毛利紅海。',
+        usecase: '進入新市場前的產業 attractiveness 評估、定價權分析與護城河建構。',
+        keywords: ['紅海', '護城河', '議價', '產業', '競爭者', '替代品']
+      },
+      {
+        id: 3, code: '#03', category: '戰略規劃', name: 'PESTEL 宏觀環境分析', en: 'PESTEL Analysis',
+        diagram: 'hub', hubCenter: '企業 / 目標市場',
+        dims: ['政治 Political', '經濟 Economic', '社會 Social', '技術 Technological', '環境 Environmental', '法律 Legal'],
+        exampleDims: ['政府 AI 產業補貼', '企業 IT 預算緊縮', '遠距混合辦公普及', '生成式 AI 算力突破', 'ESG 碳盤查剛性需求', '個資法與資安合規'],
+        analogy: '出海航行前先看洋流與季風方向（政策、景氣、科技浪潮），順風借力比逆風硬划省力十倍。',
+        desc: '系統性掃描六大外部不可控宏觀因子，識別未來 3-5 年的結構性順風車與法規黑天鵝。',
+        usecase: '海外市場擴張、中長期產業趨勢研判、政策與法規變動衝擊評估。',
+        keywords: ['趨勢', '宏觀', '出海', '政策', '法規', '景氣', 'ESG']
+      },
+      {
+        id: 4, code: '#04', category: '戰略規劃', name: 'BCG 波士頓矩陣', en: 'BCG Growth-Share Matrix',
+        diagram: 'matrix', axes: ['市場成長率 ↑', '相對市佔率 →'],
+        dims: ['明星產品 Star', '問題業務 Question Mark', '金牛業務 Cash Cow', '瘦狗業務 Dog'],
+        exampleDims: ['AI 旗艦模組（高增高佔）', '海外新試點（高增低佔）', '傳統 ERP 維護（穩賺現金）', '舊版單機軟體（逐步退場）'],
+        analogy: '像經營果園：用老果樹（金牛）賺來的錢，灌溉剛發芽的潛力樹苗（問題/明星），並果斷砍掉枯樹（瘦狗）。',
+        desc: '依據「市場成長率」與「相對市佔率」將產品線分為四類，指導企業資源與現金流的最佳配置。',
+        usecase: '多產品線資源分配、產品組合瘦身、預算優先級排序。',
+        keywords: ['產品線', '現金流', '資源分配', '預算', '市佔率', '淘汰']
+      },
+      {
+        id: 5, code: '#05', category: '戰略規劃', name: '安索夫成長矩陣', en: 'Ansoff Matrix',
+        diagram: 'matrix', axes: ['產品新舊度 ↑', '市場新舊度 →'],
+        dims: ['市場滲透 (舊產品×舊市場)', '市場開發 (舊產品×新市場)', '產品開發 (新產品×舊市場)', '多角化經營 (新產品×新市場)'],
+        exampleDims: ['推出年繳方案提升續約', '把台灣 SaaS 賣進日本', '為舊客戶加推 AI 報表', '跨足硬體物聯網設備'],
+        analogy: '想讓業績翻倍只有四條路：賣更多給老客人、賣給新地區客人、賣新東西給老客人，或全新領域創業。',
+        desc: '透過「產品」與「市場」的新舊組合，量化評估四種業務擴張路徑的成長潛力與風險係數。',
+        usecase: '業績成長停滯尋求第二曲線、新市場拓展與新產品線規劃。',
+        keywords: ['成長', '擴張', '第二曲線', '新市場', '滲透', '業績']
+      },
+      {
+        id: 6, code: '#06', category: '戰略規劃', name: '藍海戰略四步動作', en: 'Blue Ocean Strategy (ERRC)',
+        diagram: 'matrix', axes: ['成本結構優化 ↑', '買方價值重塑 →'],
+        dims: ['消除 Eliminate', '減少 Reduce', '提升 Raise', '創造 Create'],
+        exampleDims: ['消除繁瑣線下業務拜訪', '減少用不到的複雜設定', '提升 10 倍自動化報表速度', '創造一鍵 AI 語音生成簡報'],
+        analogy: '不跟同業在血腥紅海比誰更便宜，而是砍掉顧客不在乎的繁瑣功能，創造全新體驗開闢無人新海域。',
+        desc: '透過「消除、減少、提升、創造」四個動作打破「高價值必然高成本」的慣性，重塑價值曲線。',
+        usecase: '紅海價格戰突圍、產品差異化重構、開創全新品類。',
+        keywords: ['紅海', '藍海', '差異化', '價格戰', '創新', '突圍']
+      },
+      {
+        id: 7, code: '#07', category: '戰略規劃', name: '波特價值鏈分析', en: 'Porter’s Value Chain',
+        diagram: 'process',
+        dims: ['進料後勤', '生產營運', '出貨後勤', '行銷業務', '售後服務'],
+        exampleDims: ['原料/數據採購', '核心產品研發製造', '雲端部署與交付', '精準獲客與成交', '客戶成功與續約'],
+        analogy: '把公司拆成一條接力賽跑道，找出哪一棒跑得比對手快（核心優勢），哪一棒一直掉棒（成本黑洞）。',
+        desc: '將企業運作拆解為主要活動與支援活動，精準定位價值創造的核心環節與外包優化空間。',
+        usecase: '營運成本結構優化、數位轉型切入點診斷、核心競爭力盤點。',
+        keywords: ['供應鏈', '流程', '成本', '環節', '效率', '競爭力']
+      },
+      {
+        id: 8, code: '#08', category: '戰略規劃', name: 'VRIO 核心競爭力模型', en: 'VRIO Framework',
+        diagram: 'funnel',
+        dims: ['價值性 Valuable', '稀缺性 Rare', '難以模仿 Inimitable', '組織支撐 Organized'],
+        exampleDims: ['能幫客戶省下 50% 工時', '擁有獨家產業醫療數據', '累積 5 年演算法專利壁壘', '具備敏捷交付與客服體系'],
+        analogy: '檢驗你的絕招是不是真護城河：有用嗎？別人有嗎？抄得走嗎？公司撐得起來嗎？四關全過才是真壁壘。',
+        desc: '層層過濾企業內部資源與能力，判斷其僅為「競爭均勢」還是可帶來「持續性競爭優勢」。',
+        usecase: '建立長期護城河、併購標的技術評估、核心資源聚焦。',
+        keywords: ['護城河', '壁壘', '核心能力', '模仿', '優勢']
+      },
+      {
+        id: 9, code: '#09', category: '戰略規劃', name: '麥肯錫三層面成長模型', en: 'Three Horizons of Growth',
+        diagram: 'process',
+        dims: ['H1 核心業務守成 (0-1年)', 'H2 新興業務擴張 (1-3年)', 'H3 未來種子佈局 (3-5年)'],
+        exampleDims: ['優化現有主力產品毛利', '規模化推廣 AI 訂閱模組', '探索空間計算與 Agent 實驗'],
+        analogy: '像種田：碗裡正在吃的（H1）、田裡正在長的（H2）、口袋裡準備播種的（H3），三代同堂才不會斷糧。',
+        desc: '平衡短期現金流與長期創新研發，避免企業過度沉迷現有成功而錯過下一個時代浪潮。',
+        usecase: '企業中長期轉型佈局、研發預算配置、第二成長曲線規劃。',
+        keywords: ['轉型', '長期', '未來', '創新', '佈局', '第二曲線']
+      },
+      {
+        id: 10, code: '#10', category: '戰略規劃', name: '飛輪效應模型', en: 'The Flywheel Effect',
+        diagram: 'flywheel',
+        dims: ['更低價格與更好體驗', '吸引更多流量與顧客', '吸引更多優質供應商', '規模經濟降低營運成本'],
+        exampleDims: ['AI 模板越豐富好用', '吸引更多創作者加入', '累積更多產業真實案例', '模型越聰明吸引更多企業'],
+        analogy: '像推一顆超重鐵輪：一開始推得很吃力，但只要朝同一個方向持續施力，轉起來後就會自己越轉越快。',
+        desc: '找出業務增長中彼此增強的正向循環閉環，集中所有資源推動關鍵節點產生複利動能。',
+        usecase: '平台型商業模式設計、生態系建構、複利增長引擎打造。',
+        keywords: ['飛輪', '循環', '複利', '平台', '生態', '增長']
+      },
+
+      // === 產品創新 (11-20) ===
+      {
+        id: 11, code: '#11', category: '產品創新', name: '設計思考五階段', en: 'Design Thinking',
+        diagram: 'process',
+        dims: ['同理心 Empathize', '需求定義 Define', '創意發想 Ideate', '原型製作 Prototype', '實際測試 Test'],
+        exampleDims: ['訪談 20 位流失用戶', '鎖定「設定太複雜」痛點', '腦力激盪 3 種一鍵精靈', '做出可點擊 Figma 原型', '邀請 10 位新戶實測修改'],
+        analogy: '先穿別人的鞋子走路（同理），搞清楚哪裡磨腳（定義），用紙板做雙試穿鞋（原型），別一開始就開模量產。',
+        desc: '以人為本的創新方法論，透過快速製作低成本原型並與真實用戶反覆測試，大幅降低開發失敗風險。',
+        usecase: '從 0 到 1 打造新產品、改善使用者體驗、破解高跳出率瓶頸。',
+        keywords: ['體驗', '設計', '原型', '用戶', '痛點', '創新']
+      },
+      {
+        id: 12, code: '#12', category: '產品創新', name: '精實創業 MVP 循環', en: 'Lean Startup (Build-Measure-Learn)',
+        diagram: 'flywheel',
+        dims: ['打造最小可行性產品 (MVP)', '上線收集真實數據 (Measure)', '驗證假設與學習洞察 (Learn)', '軸轉或堅持 (Pivot or Persevere)'],
+        exampleDims: ['先用表單＋人工代操驗證', '觀察付費意願與留存率', '發現客戶最愛自動週報功能', '砍掉多餘功能全力做強週報'],
+        analogy: '想賣蛋糕先烤一塊試吃（MVP），看客人買不買單再決定要不要開大烘焙坊，用最小成本試錯。',
+        desc: '強調以最短時間、最低成本推出 MVP 驗證市場假設，依據真實行為數據決定「堅持」或「轉向（Pivot）」。',
+        usecase: '新創專案驗證、新功能試水溫、預算有限下的快速試錯。',
+        keywords: ['MVP', '精實', '試錯', '驗證', '新創', '轉向']
+      },
+      {
+        id: 13, code: '#13', category: '產品創新', name: 'JTBD 待辦任務理論', en: 'Jobs to be Done (JTBD)',
+        diagram: 'process',
+        dims: ['觸發情境 Context', '功能性任務 Functional', '情感與社交任務 Emotional', '期望達成結果 Outcome'],
+        exampleDims: ['週一早會前 10 分鐘', '快速整理上週業績圖表', '在老闆面前展現專業從容', '30 秒生成可直接投影簡報'],
+        analogy: '顧客買的不是「四分之一英吋的鑽頭」，他們真正僱用的是「牆上那個掛畫的洞」。',
+        desc: '跳脫產品規格與人口統計標籤，深挖用戶在特定情境下真正想完成的「任務」與背後的真實競爭對手。',
+        usecase: '挖掘隱性需求、重新定義產品定位、打破功能堆砌陷阱。',
+        keywords: ['任務', '需求', '動機', '情境', '功能堆砌', '本質']
+      },
+      {
+        id: 14, code: '#14', category: '產品創新', name: '價值主張畫布', en: 'Value Proposition Canvas',
+        diagram: 'vpc',
+        dims: ['產品與服務', '痛點緩解方案', '收益創造器', '顧客任務', '顧客痛點', '顧客渴望收益'],
+        exampleDims: ['AI 自動報表工具', '免寫公式一鍵匯入', '自動生成高管摘要', '每週五提交營運週報', 'Excel 整理耗時易出錯', '準時下班且獲得主管讚賞'],
+        analogy: '左邊是「鑰匙（產品解方）」，右邊是「鎖孔（顧客痛點）」，兩邊齒痕精準咬合，產品才會大賣。',
+        desc: '將「產品價值地圖」與「顧客輪廓」左右對齊檢核，確保每項功能都精準回應客戶最痛的痛點或渴望。',
+        usecase: '產品市場契合度（PMF）校準、行銷文案賣點提煉、新產品企劃。',
+        keywords: ['價值主張', 'PMF', '痛點', '賣點', '契合']
+      },
+      {
+        id: 15, code: '#15', category: '產品創新', name: 'KANO 卡諾需求模型', en: 'KANO Model',
+        diagram: 'matrix', axes: ['顧客滿意度 ↑', '功能實現程度 →'],
+        dims: ['魅力需求 (興奮點)', '期望需求 (線性加分)', '基本需求 (必備底線)', '無差異需求 (果斷砍除)'],
+        exampleDims: ['AI 一句話自動生成圖表', '系統載入速度更快更穩', '資料安全加密與不當機', '華麗但難用的 3D 介面'],
+        analogy: '飯店有熱水澡是「基本需求」（沒熱水會給一星），多送一碗宵夜是「魅力需求」（驚喜給五星）。',
+        desc: '區分不同功能對顧客滿意度的非線性影響，幫助團隊把資源花在刀口上，避免把精力浪費在無差異功能。',
+        usecase: '產品功能優先級排序（Backlog）、版本迭代規劃、體驗差異化。',
+        keywords: ['滿意度', '功能排序', '魅力需求', '必備', '體驗']
+      },
+      {
+        id: 16, code: '#16', category: '產品創新', name: 'PMF 產品市場契合度', en: 'Product-Market Fit',
+        diagram: 'flywheel',
+        dims: ['鎖定高痛點利基客群', '打造 10 倍體驗核心價值', '40%+ 用戶「非常失望」測試', '口碑自然裂變與高留存'],
+        exampleDims: ['專攻 50 人以下電商團隊', '3 分鐘完成跨平台對帳', '問卷達 46% 離不開本產品', '客戶主動推薦給同業朋友'],
+        analogy: '就像魚找到了水：還沒找到 PMF 前怎麼推都賣不動；一旦契合，市場需求會拉著你的產品狂奔。',
+        desc: '衡量產品是否真正滿足強大市場需求的關鍵里程碑，透過 Sean Ellis 40% 測試與留存曲線驗證。',
+        usecase: '判斷是否該投入大筆廣告預算擴張、早期產品生死線診斷。',
+        keywords: ['PMF', '留存', '口碑', '契合', '擴張']
+      },
+      {
+        id: 17, code: '#17', category: '產品創新', name: '用戶旅程地圖', en: 'Customer Journey Map',
+        diagram: 'journey',
+        dims: ['認知接觸', '註冊試用', '首次上手', '日常使用', '續約推薦'],
+        exampleDims: ['看到社群案例廣告', '30 秒一鍵註冊成功', '卡在匯入資料步驟（痛點低谷）', '每週自動收到洞察報表', '升級企業版並推薦同事'],
+        analogy: '把顧客從「認識你」到「愛上你」的每一步畫成心電圖，立刻抓出在哪一秒讓他皺眉想離開。',
+        desc: '以時間軸視覺化呈現用戶在各接觸點的行為、想法與情緒起伏，精準修復體驗斷點（Moment of Truth）。',
+        usecase: '降低試用期流失率、優化 Onboarding 新手引導、全通路服務設計。',
+        keywords: ['旅程', '接觸點', '新手引導', 'Onboarding', '流失', '體驗']
+      },
+      {
+        id: 18, code: '#18', category: '產品創新', name: '雙鑽石設計模型', en: 'Double Diamond Model',
+        diagram: 'double_diamond',
+        dims: ['探索發散 Discover', '定義收斂 Define', '發展發散 Develop', '交付收斂 Deliver'],
+        exampleDims: ['廣泛收集客服與用戶回饋', '聚焦「首日設定流失」問題', '發想 5 種極簡引導方案', '上線 A/B 測試最佳引導流'],
+        analogy: '思考要像呼吸：先張開雙臂廣泛收集問題（發散），再握拳鎖定核心（收斂）；接著發散找解方，最後收斂落地。',
+        desc: '英國設計協會經典框架，強調「做對的事情（第一個鑽石）」與「把事情做對（第二個鑽石）」的雙重節奏。',
+        usecase: '大型產品改版、跨部門創新工作坊、避免過早跳入單一解方。',
+        keywords: ['發散', '收斂', '改版', '創新', '定義問題']
+      },
+      {
+        id: 19, code: '#19', category: '產品創新', name: 'HOOK 上癮模型', en: 'Hooked Model',
+        diagram: 'flywheel',
+        dims: ['觸發 Trigger', '行動 Action', '多變的酬賞 Variable Reward', '投入 Investment'],
+        exampleDims: ['每日早報推播通知', '點擊打開只需 1 秒', '每次看到不同行業趨勢驚喜', '收藏模板與累積個人數據'],
+        analogy: '像玩扭蛋機：看到提示（觸發）→ 轉一下（行動）→ 期待開出隱藏版（多變酬賞）→ 越收越多捨不得離開（投入）。',
+        desc: '透過「觸發→行動→多變酬賞→投入」四步心理閉環，讓用戶在不依賴高昂廣告下養成自主使用習慣。',
+        usecase: '提升 DAU/MAU 日活躍度、打造高黏著度 SaaS 與社群產品。',
+        keywords: ['上癮', '習慣', '留存', '活躍度', '黏著度', '推播']
+      },
+      {
+        id: 20, code: '#20', category: '產品創新', name: '創新擴散曲線', en: 'Diffusion of Innovations',
+        diagram: 'process',
+        dims: ['創新者 (2.5%)', '早期採用者 (13.5%)', '早期大眾 (34%)', '晚期大眾 (34%)', '落後者 (16%)'],
+        exampleDims: ['極客工程師搶先試玩', '追求效率的科技團隊主管', '看到同業案例才跟進的中企', '等到成為行業標配才導入', '最後被迫淘汰舊系統的傳統店'],
+        analogy: '新科技推廣像浪潮推進：要先打動愛嘗鮮的先鋒（早期採用者），再跨越鴻溝贏得務實的大眾市場。',
+        desc: '揭示新產品在市場中擴散的五類人群心理差異，指導企業在不同階段切換溝通語言與產品賣點。',
+        usecase: '高科技與 AI 新產品上市策略、跨越鴻溝（Crossing the Chasm）規劃。',
+        keywords: ['擴散', '早期採用者', '鴻溝', '推廣', '新品上市']
+      },
+
+      // === 行銷變現 (21-30) ===
+      {
+        id: 21, code: '#21', category: '行銷變現', name: 'STP 市場區隔定位', en: 'STP Marketing Framework',
+        diagram: 'process',
+        dims: ['市場區隔 Segmentation', '目標市場選擇 Targeting', '市場定位 Positioning'],
+        exampleDims: ['依公司規模與痛點分 4 群', '鎖定 20-100 人成長型電商', '定位為「最懂電商的 AI 財務長」'],
+        analogy: '不要想賣給所有人：先把大西瓜切塊（S），挑出最甜的一塊（T），再貼上專屬標籤讓人一眼記住你（P）。',
+        desc: '現代行銷的基石，透過精準切分市場、聚焦高潛力客群並建立心智佔位，讓每一分行銷預算發揮最大槓桿。',
+        usecase: '品牌重塑、新市場切入、解決廣告投放受眾過於寬泛的問題。',
+        keywords: ['定位', '受眾', '客群', '區隔', '品牌', '行銷']
+      },
+      {
+        id: 22, code: '#22', category: '行銷變現', name: '行銷 4P 組合策略', en: 'Marketing Mix (4Ps)',
+        diagram: 'matrix', axes: ['價值創造與定價 ↑', '通路觸達與推廣 →'],
+        dims: ['產品 Product', '價格 Price', '通路 Place', '推廣 Promotion'],
+        exampleDims: ['SaaS 專業版＋AI 顧問包', '月費 $49 / 年繳享 8 折', '官網自助購買＋夥伴分銷', 'LinkedIn 實戰白皮書引流'],
+        analogy: '開餐廳的四根柱子：菜要好吃（產品）、價錢合理（價格）、地點方便（通路）、招牌夠亮（推廣）。',
+        desc: '從企業供給視角全面檢視商業化落地的四大支柱，確保產品價值、定價策略與銷售通路高度一致。',
+        usecase: '新品上市整合行銷計畫、商業化變現體檢。',
+        keywords: ['4P', '定價', '通路', '推廣', '變現', '上市']
+      },
+      {
+        id: 23, code: '#23', category: '行銷變現', name: '顧客導向 4C 行銷', en: '4Cs Marketing Model',
+        diagram: 'matrix', axes: ['顧客價值與成本 ↑', '購買便利與對話 →'],
+        dims: ['顧客需求 Customer', '顧客成本 Cost', '購買便利 Convenience', '雙向溝通 Communication'],
+        exampleDims: ['解決老闆看不懂報表焦慮', '免工程師部署省下時間成本', '免下載網頁打開即用', '社群共創工作坊深度互動'],
+        analogy: '把 4P 轉成顧客視角：別只顧著自己想賣什麼，要問顧客需要什麼、總共要花多少心力才買得到。',
+        desc: '以消費者為中心重構行銷思維，降低顧客的學習成本與購買阻力，建立長期信任關係。',
+        usecase: 'D2C 品牌經營、降低結帳與註冊阻力、社群口碑行銷。',
+        keywords: ['4C', '顧客成本', '便利', '溝通', '轉換率']
+      },
+      {
+        id: 24, code: '#24', category: '行銷變現', name: 'USP 獨特銷售主張', en: 'Unique Selling Proposition',
+        diagram: 'concentric',
+        dims: ['核心唯一承諾 (30分鐘必達)', '可驗證的硬核支撐', '直擊痛點的差異化對比'],
+        exampleDims: ['「10 分鐘自動生成董事會級財報」', '內建 50 種會計準則 AI 引擎', '比傳統人工整理快 20 倍'],
+        analogy: '像達美樂的「30 分鐘送到，否則免費」：用一句鋒利、具體、對手不敢承諾的話刺穿顧客心智。',
+        desc: '提煉產品最無可替代的核心利益點，讓消費者在 3 秒內明白「為什麼非買你不可」。',
+        usecase: '官網首頁標語（Hero Copy）優化、業務簡報電梯演講、廣告標題測試。',
+        keywords: ['賣點', 'USP', '差異化', '文案', '心智', '廣告']
+      },
+      {
+        id: 25, code: '#25', category: '行銷變現', name: '馬斯洛需求層次理論', en: 'Maslow’s Hierarchy of Needs',
+        diagram: 'pyramid',
+        dims: ['自我實現 (成就巔峰)', '尊重需求 (地位認可)', '社交歸屬 (圈層認同)', '安全需求 (穩定保障)', '生理需求 (基本生存)'],
+        exampleDims: ['成為行業領袖與創新者', '獲得高管讚賞與職涯晉升', '加入頂尖商業思維社群', '數據資安合規與穩定運作', '省下加班時間準時吃飯'],
+        analogy: '產品賣的不只是功能，越往金字塔頂端賣（歸屬感、榮譽感、自我實現），品牌溢價空間就越高。',
+        desc: '從底層生存安全到高層自我實現，洞察消費者購買決策背後的深層心理驅動力。',
+        usecase: '高單價品牌溢價定位、會員社群分級設計、情感行銷訴求。',
+        keywords: ['心理', '溢價', '品牌', '社群', '認同', '需求層次']
+      },
+      {
+        id: 26, code: '#26', category: '行銷變現', name: 'AARRR 海盜增長漏斗', en: 'AARRR Pirate Metrics',
+        diagram: 'funnel',
+        dims: ['獲取 Acquisition', '激活 Activation', '留存 Retention', '變現 Revenue', '推薦 Referral'],
+        exampleDims: ['SEO 與短影音帶來 10,000 訪客', '45% 完成首份策略圖生成', '第 30 天仍有 38% 回訪使用', '12% 升級為 Pro 付費會員', '平均每位付費用戶邀請 1.4 位同事'],
+        analogy: '像經營一座水庫：先引水進來（獲取），讓水留下來（激活/留存），再轉化發電（變現）並引流更多水源（推薦）。',
+        desc: '增長駭客核心數據漏斗，精準定位用戶生命週期中流失最嚴重的環節並集中火力優化。',
+        usecase: 'SaaS 與 App 數據增長診斷、提升付費轉換率與用戶留存。',
+        keywords: ['AARRR', '漏斗', '增長', '轉換率', '留存', '獲客', '裂變']
+      },
+      {
+        id: 27, code: '#27', category: '行銷變現', name: 'AIDA 消費心理轉換模型', en: 'AIDA Conversion Model',
+        diagram: 'funnel',
+        dims: ['注意 Attention', '興趣 Interest', '渴望 Desire', '行動 Action'],
+        exampleDims: ['吸睛標題點出加班痛點', '展示 30 秒生成圖表動圖', '呈現同業省下 80% 工時見證', '一鍵點擊「免費體驗」按鈕'],
+        analogy: '像寫一封讓人忍不住下單的推銷信：先喊住他（注意）、勾起好奇（興趣）、讓他心動（渴望）、遞上筆簽名（行動）。',
+        desc: '經典行銷轉換路徑，指導落地頁（Landing Page）、短影音腳本與銷售話術的節奏編排。',
+        usecase: '高轉換落地頁設計、廣告素材腳本、銷售漏斗文案優化。',
+        keywords: ['AIDA', '落地頁', '轉換', '文案', '銷售', '廣告']
+      },
+      {
+        id: 28, code: '#28', category: '行銷變現', name: 'RFM 客戶價值分群模型', en: 'RFM Customer Segmentation',
+        diagram: 'matrix', axes: ['消費頻率 Frequency ↑', '消費金額 Monetary →'],
+        dims: ['重要價值客戶 (高R高F高M)', '重要喚回客戶 (低R高F高M)', '潛力發展客戶 (高R低F高M)', '一般挽留客戶 (低R低F低M)'],
+        exampleDims: ['VIP 專屬顧問＋新品搶先體驗', '發送專屬回歸禮券主動關懷', '推出組合包引導提高復購頻率', '自動化 EDM 喚醒不過度耗費人力'],
+        analogy: '把客人分成 VIP 常客、好久不見的大戶、剛買過一次的新貴，用不同預算精準經營。',
+        desc: '透過「最近一次消費 (R)、消費頻率 (F)、消費金額 (M)」三個維度將會員精準分層，實現精細化 CRM 營運。',
+        usecase: '電商會員分級營運、降低行銷獲客成本、舊客復購喚醒。',
+        keywords: ['RFM', '會員', 'CRM', '復購', '客戶分群', 'VIP']
+      },
+      {
+        id: 29, code: '#29', category: '行銷變現', name: 'LTV / CAC 單位經濟模型', en: 'LTV to CAC Unit Economics',
+        diagram: 'pareto',
+        dims: ['獲客成本 CAC (1份投入)', '生命週期總價值 LTV (3倍+回報)'],
+        exampleDims: ['平均花 $100 廣告費獲得 1 位付費客', '該客戶平均續約 18 個月貢獻 $420 毛利'],
+        analogy: '做生意最誠實的算盤：花 100 元買一個客人（CAC），如果他一輩子能幫你賺回 300 元以上（LTV ≥ 3x），這門生意就能放大。',
+        desc: '衡量商業模式健康度的核心財務指標，確保獲客投資回報率（ROI）與現金流回收週期（Payback Period）可持續。',
+        usecase: '評估能否規模化投放廣告、SaaS 訂閱定價調整、融資財務模型。',
+        keywords: ['LTV', 'CAC', '獲客成本', 'ROI', '單位經濟', '毛利']
+      },
+      {
+        id: 30, code: '#30', category: '行銷變現', name: '3C 戰略三角模型', en: 'Ohmae’s 3C Model',
+        diagram: 'triangle',
+        dims: ['顧客需求 Customer', '企業自身能力 Corporation', '競爭對手 Competitor'],
+        exampleDims: ['中小企業渴望低成本自動化', '我們擁有輕量化 AI 引擎', '大廠產品笨重且收費高昂'],
+        analogy: '戰略就是找「顧客剛好想要、你剛好擅長、對手剛好做不到」的那個黃金交集點。',
+        desc: '日本戰略大師大前研一提出，強調戰略必須同時平衡顧客價值、自身資源與競爭態勢三個維度。',
+        usecase: '市場切入點選擇、競爭定位校準、商業企劃書核心論證。',
+        keywords: ['3C', '戰略', '競爭', '顧客', '定位']
+      },
+
+      // === 邏輯決策 (31-40) ===
+      {
+        id: 31, code: '#31', category: '邏輯決策', name: '第一性原理思維', en: 'First Principles Thinking',
+        diagram: 'iceberg',
+        dims: ['表面行業慣例 (大家都這樣做)', '拆解至物理/經濟基本事實 (本質成本)', '從零重構十倍創新解方'],
+        exampleDims: ['傳統認為企業顧問費一定很貴', '本質是「問題診斷＋結構化框架推理」', '用 AI 引擎把顧問分析成本降為 1%'],
+        analogy: '像馬斯克造火箭：不接受「電池本來就很貴」的慣例，而是拆解成碳、鎳、鋁等原材料價格，從底層重新組合。',
+        desc: '打破類比思維與行業路徑依賴，追問事物的最底層公理，從零建構突破性的商業模式或技術方案。',
+        usecase: '成本結構顛覆性創新、打破行業僵化規則、從零設計新產品。',
+        keywords: ['第一性原理', '本質', '顛覆', '創新', '打破慣例']
+      },
+      {
+        id: 32, code: '#32', category: '邏輯決策', name: '金字塔原理表達與思考', en: 'Minto Pyramid Principle',
+        diagram: 'pyramid',
+        dims: ['結論先行 (核心主張)', '以上統下 (3大支撐論點)', '歸類分組 (MECE 互不重疊)', '邏輯遞進 (數據事實佐證)'],
+        exampleDims: ['建議本季全力聚焦企業年繳方案', '①續約率高 2 倍 ②現金流提前回籠 ③客服成本降 30%', '按客戶規模與產業分組論證', '附上過去 6 個月真實留存數據'],
+        analogy: '跟忙碌的老闆匯報不要講偵探小說，要把兇手（結論）寫在第一句，再用三個證據（論點）撐住它。',
+        desc: '麥肯錫經典結構化思考與溝通框架，做到「結論先行、以上統下、歸類分組、邏輯遞進」。',
+        usecase: '高管匯報簡報、商業計畫書撰寫、複雜問題結構化拆解。',
+        keywords: ['金字塔', '匯報', '邏輯', '結構化', '結論先行', '溝通']
+      },
+      {
+        id: 33, code: '#33', category: '邏輯決策', name: 'MECE 相互獨立完全窮盡', en: 'MECE Principle',
+        diagram: 'pillars',
+        dims: ['相互獨立 (不重疊)', '完全窮盡 (無遺漏)', '清晰分類維度 (如新客/舊客)', '精準定位問題根源'],
+        exampleDims: ['營收成長拆解為「客單價 × 購買頻率 × 客戶數」', '三個因子彼此獨立不重複計算', '涵蓋所有影響營收的變數', '一眼鎖定「購買頻率下滑」為主因'],
+        analogy: '整理衣櫃時按「上衣、褲子、外套、配件」分類，每件衣服只有一個家，且沒有衣服被漏在外面。',
+        desc: '確保問題拆解時各子維度之間不重疊、合起來不遺漏任何關鍵要素，是所有商業分析的基礎紀律。',
+        usecase: '業績下滑原因拆解、市場規模測算、專案任務分工。',
+        keywords: ['MECE', '拆解', '分類', '不重疊', '不遺漏', '分析']
+      },
+      {
+        id: 34, code: '#34', category: '邏輯決策', name: '5 Why 根因分析法', en: '5 Whys Root Cause Analysis',
+        diagram: 'process',
+        dims: ['表面問題現象', 'Why 1 直接原因', 'Why 2 流程原因', 'Why 3 系統原因', 'Why 5 根本制度原因'],
+        exampleDims: ['客戶試用第 3 天就流失', '沒完成首次數據匯入', 'CSV 格式報錯看不懂', '缺少一鍵範例模板引導', '建立互動式精靈後留存提升 40%'],
+        analogy: '像好奇寶寶連問五個為什麼，不滿足於貼 OK 繃（治標），而是一路挖到水管破洞的源頭（治本）。',
+        desc: '透過連續追問因果關係，穿透表面症狀直達系統或制度層面的真正根因，避免同類錯誤一再發生。',
+        usecase: '重大客訴與系統故障復盤、轉化率暴跌診斷、品質改善。',
+        keywords: ['5Why', '根因', '復盤', '故障', '治本', '診斷']
+      },
+      {
+        id: 35, code: '#35', category: '邏輯決策', name: '魚骨圖因果分析法', en: 'Fishbone (Ishikawa) Diagram',
+        diagram: 'fishbone',
+        dims: ['人員 Man', '機器/系統 Machine', '物料/數據 Material', '方法/流程 Method', '環境 Environment'],
+        exampleDims: ['客服新人訓練不足', '系統匯入速度太慢', '客戶原始資料格式雜亂', '缺乏標準新手引導手冊', '競品推出免費搬家工具'],
+        analogy: '把「問題結果」當成魚頭，從人、機、料、法、環五根大魚刺往回找，所有潛在兇手一目了然。',
+        desc: '視覺化因果關聯圖，帶領跨部門團隊系統性盤點造成特定結果的多維度潛在成因。',
+        usecase: '跨部門問題診斷會議、專案延誤復盤、製造與服務品質管理。',
+        keywords: ['魚骨圖', '因果', '復盤', '專案延誤', '品質']
+      },
+      {
+        id: 36, code: '#36', category: '邏輯決策', name: '80/20 帕累托法則', en: 'Pareto Principle (80/20 Rule)',
+        diagram: 'pareto',
+        dims: ['20% 關鍵少數投入 (高槓桿)', '80% 核心商業產出 (主要營收/價值)'],
+        exampleDims: ['聚焦前 20% 高價值企業客戶與 3 個核心功能', '創造了公司 80% 的續約營收與口碑推薦'],
+        analogy: '衣櫃裡 80% 的時間穿的都是那 20% 的衣服；經營事業要把 80% 精力壓在最賺錢的那 20% 核心動作上。',
+        desc: '識別投入與產出之間的非線性槓桿關係，勇敢削減低效忙碌，將資源集中在高回報關鍵少數。',
+        usecase: '時間與精力管理、大客戶聚焦、產品功能瘦身。',
+        keywords: ['80/20', '帕累托', '重點', '槓桿', '聚焦', '效率']
+      },
+      {
+        id: 37, code: '#37', category: '邏輯決策', name: '第二序思維決策法', en: 'Second-Order Thinking',
+        diagram: 'process',
+        dims: ['決策動作 Action', '第一序後果 (眼前甜頭)', '第二序連鎖反應 (3個月後)', '第三序長期終局 (1年後)'],
+        exampleDims: ['全面降價 50% 搶市佔', '當月新簽約數暴增 80%', '低價客客服負擔暴增＋毛利惡化', '沒錢投入研發導致產品落後被淘汰'],
+        analogy: '下圍棋不能只看眼前吃掉一顆子（第一序），更要看對手下一步會不會把你整片包圍（第二、三序）。',
+        desc: '強迫決策者在做選擇前多推演兩步時間維度的連鎖反應，避免「飲鴆止渴」式的短視決策。',
+        usecase: '重大定價調整、組織裁員或激進擴張、商業模式轉型評估。',
+        keywords: ['長遠', '後果', '風險', '決策', '短視', '連鎖反應']
+      },
+      {
+        id: 38, code: '#38', category: '邏輯決策', name: '六頂思考帽平行思維', en: 'Six Thinking Hats',
+        diagram: 'hub', hubCenter: '共同決策議題',
+        dims: ['白帽 (客觀數據)', '紅帽 (直覺情緒)', '黑帽 (風險警告)', '黃帽 (樂觀價值)', '綠帽 (創意替代)', '藍帽 (流程總結)'],
+        exampleDims: ['試用轉換率目前 3.2%', '團隊覺得介面太壓迫', '免費版過強恐侵蝕付費', 'AI 自動化能大幅省時', '改用互動式引導精靈', '下週先做 200 人 A/B 測試'],
+        analogy: '開會吵架是因為有人戴黑帽挑毛病、有人戴綠帽想點子；讓全場同時戴同一頂帽子，15 分鐘就能達成共識。',
+        desc: '愛德華·德·波諾發明的平行思維工具，將情緒、數據、風險與創意分開處理，大幅提升會議決策效率。',
+        usecase: '跨部門意見分歧會議、重大專案評審、腦力激盪工作坊。',
+        keywords: ['六頂思考帽', '開會', '共識', '跨部門', '溝通', '腦力激盪']
+      },
+      {
+        id: 39, code: '#39', category: '邏輯決策', name: '決策矩陣加權評分法', en: 'Weighted Decision Matrix',
+        diagram: 'pillars',
+        dims: ['定義評估維度與權重', '列出候選方案 (A/B/C)', '客觀量化打分 (1-10分)', '計算加權總分拍板'],
+        exampleDims: ['影響力 40% / 開發成本 30% / 上線速度 30%', '方案A 自研AI vs 方案B 串接API vs 方案C 外包', '方案 B 在速度與成本拿高分', '方案 B 以 8.6 分勝出立即啟動'],
+        analogy: '選房子糾結時，給「地段、價格、採光」各自設定重要性百分比並打分，用理性數字終結選擇困難症。',
+        desc: '將主觀直覺轉化為透明可追溯的量化評分表，適合多方案比選與技術選型決策。',
+        usecase: '供應商選型、新產品功能立項、多個市場進入順序排序。',
+        keywords: ['評分', '選擇', '比選', '權重', '方案', '拍板']
+      },
+      {
+        id: 40, code: '#40', category: '邏輯決策', name: 'PDCA 戴明品質循環', en: 'PDCA Cycle',
+        diagram: 'flywheel',
+        dims: ['計畫 Plan (設定目標)', '執行 Do (小規模落地)', '檢查 Check (數據核對)', '行動 Act (標準化或修正)'],
+        exampleDims: ['目標：把新戶首日完成率提到 60%', '上線新版 3 步引導流程', '一週後數據顯示提升至 58%', '寫入標準規範並優化第 3 步'],
+        analogy: '像練投籃：先瞄準（Plan）→ 投出（Do）→ 看進不進（Check）→ 調整姿勢再投（Act），每轉一圈就進步一點。',
+        desc: '持續改善（Kaizen）的核心管理閉環，確保每一項策略計畫都有數據檢核與經驗沉澱。',
+        usecase: '日常營運優化、流程標準化、團隊執行力落地追蹤。',
+        keywords: ['PDCA', '循環', '改善', '執行', '落地', '標準化']
+      },
+
+      // === 敏捷營運 (41-48) ===
+      {
+        id: 41, code: '#41', category: '敏捷營運', name: 'OKR 目標與關鍵結果', en: 'Objectives and Key Results',
+        diagram: 'pillars',
+        dims: ['鼓舞人心的目標 (O)', '可量化關鍵結果 KR1', '可量化關鍵結果 KR2', '可量化關鍵結果 KR3'],
+        exampleDims: ['O：打造行業口碑第一的 AI 決策助手', 'KR1：付費轉換率從 3.2% 提升至 8%', 'KR2：客戶淨推薦值 NPS 達到 55 分', 'KR3：完成 30 家標竿企業實戰案例'],
+        analogy: 'O 是你想登上的山頂（方向），KR 是沿途的里程碑海拔高度（衡量有沒有走對路），上下對齊不迷航。',
+        desc: 'Google 與矽谷科技公司標配的敏捷目標管理系統，透過定性目標與定量關鍵結果實現組織上下同頻。',
+        usecase: '跨部門目標對齊、季度戰略聚焦、激發團隊自主創新。',
+        keywords: ['OKR', '目標', '對齊', '跨部門', '關鍵結果', '季度']
+      },
+      {
+        id: 42, code: '#42', category: '敏捷營運', name: '平衡計分卡 (BSC)', en: 'Balanced Scorecard',
+        diagram: 'matrix', axes: ['財務與顧客成果 ↑', '內部流程與學習成長 →'],
+        dims: ['財務構面 Financial', '顧客構面 Customer', '內部流程 Internal Process', '學習與成長 Learning'],
+        exampleDims: ['年度經常性收入 ARR 成長 40%', '企業客戶續約率達 92%', '產品需求交付週期縮短至 2 週', '100% 員工掌握 AI 協作工具'],
+        analogy: '開飛機不能只看油量表（財務），還要看高度、速度與引擎溫度（顧客、流程、團隊），四個儀表平衡才安全。',
+        desc: '打破「唯財務指標論」的短視管理，從四個互為因果的維度將公司長期戰略轉化為可執行的營運指標。',
+        usecase: '公司級年度績效體系設計、戰略地圖繪製、平衡短期利潤與長期能力。',
+        keywords: ['平衡計分卡', 'BSC', 'KPI', '績效', '財務', '成長']
+      },
+      {
+        id: 43, code: '#43', category: '敏捷營運', name: '艾森豪時間管理矩陣', en: 'Eisenhower Priority Matrix',
+        diagram: 'matrix', axes: ['重要程度 ↑', '緊急程度 →'],
+        dims: ['重要且緊急 (立即執行)', '重要不緊急 (規劃投入)', '緊急不重要 (授權委派)', '不重要不緊急 (果斷刪除)'],
+        exampleDims: ['大客戶系統異常緊急修復', '建立自動化新戶引導引擎', '例行週報數據整理交由工具代勞', '無意義的跨部門形式主義會議'],
+        analogy: '把時間當成金幣：多花時間在「重要但不緊急」的防患未然（如健身、建系統），才不會天天被「緊急救火」追著跑。',
+        desc: '依據「重要性」與「緊急性」兩個維度將任務分類，幫助管理者與團隊從救火隊轉型為戰略規劃者。',
+        usecase: '個人與團隊任務排程、解決天天加班卻沒產出的忙碌陷阱。',
+        keywords: ['時間管理', '優先級', '緊急', '重要', '排程', '救火']
+      },
+      {
+        id: 44, code: '#44', category: '敏捷營運', name: 'Scrum 敏捷衝刺框架', en: 'Scrum Agile Framework',
+        diagram: 'flywheel',
+        dims: ['產品待辦清單 Backlog', '衝刺規劃 Sprint Planning', '每日站會 Daily Standup', '評審與回顧 Review & Retro'],
+        exampleDims: ['按商業價值排序功能清單', '鎖定未來 2 週交付 3 個核心模組', '每天 15 分鐘同步進度與卡點', '向客戶展示成果並復盤協作流程'],
+        analogy: '把一年才能蓋好的大樓，拆成每兩週就能驗收一間精裝樣品屋，邊蓋邊聽住戶意見調整。',
+        desc: '透過短週期（1-4 週）迭代交付與高頻率回饋，讓團隊在需求快速變化的環境中保持高彈性與高透明度。',
+        usecase: '軟體與 AI 產品研發、跨職能專案快速交付、需求頻繁變更環境。',
+        keywords: ['Scrum', '敏捷', '衝刺', '迭代', '研發', '交付']
+      },
+      {
+        id: 45, code: '#45', category: '敏捷營運', name: '看板視覺化流轉系統', en: 'Kanban Workflow System',
+        diagram: 'process',
+        dims: ['待處理 To Do', '進行中 In Progress (限制WIP)', '測試審核 Review', '已完成 Done'],
+        exampleDims: ['12 項待優化需求池', '嚴格限制同時最多 3 項進行中', 'PM 與 QA 進行驗收測試', '已上線並開始追蹤留存數據'],
+        analogy: '像高速公路控制匝道流量：限制同時在路上的車數（WIP 上限），大家反而能全速前進不塞車。',
+        desc: '透過視覺化任務看板與「限制在製品數量（WIP Limit）」，消除多工切換損耗，一眼暴露流程瓶頸。',
+        usecase: '營運團隊任務協作、客服工單流轉、消除專案卡頓塞車。',
+        keywords: ['看板', 'Kanban', '瓶頸', '流程', '協作', 'WIP']
+      },
+      {
+        id: 46, code: '#46', category: '敏捷營運', name: 'TOC 約束理論瓶頸突破', en: 'Theory of Constraints (TOC)',
+        diagram: 'process',
+        dims: ['識別系統最窄瓶頸', '挖盡瓶頸最大潛能', '其他環節配合瓶頸節奏', '擴充鬆綁該瓶頸並找下一個'],
+        exampleDims: ['發現銷售成交卡在「法務審約要 2 週」', '預先建立標準合約庫減少客製修改', '業務提前在試用期就啟動法務預審', '審約縮短至 2 天，整體營收大增'],
+        analogy: '一條鐵鍊的強度取決於最弱的那一環；不把最窄的水管換粗，在別處加再多水壓也流不過去。',
+        desc: '任何複雜系統的產出速度都受制於極少數「瓶頸環節」，集中所有資源突破瓶頸即可帶動全局產出躍升。',
+        usecase: '供應鏈產能提升、銷售漏斗卡點疏通、研發交付提速。',
+        keywords: ['瓶頸', 'TOC', '約束', '效率', '產能', '疏通']
+      },
+      {
+        id: 47, code: '#47', category: '敏捷營運', name: 'SIPOC 流程全景圖', en: 'SIPOC Process Map',
+        diagram: 'process',
+        dims: ['供應者 Supplier', '輸入 Input', '核心流程 Process', '輸出 Output', '客戶 Customer'],
+        exampleDims: ['市場行銷與官網表單', '潛在客戶線索與需求資料', 'AI 診斷→方案生成→顧問跟進', '客製化策略報告與報價單', '企業採購決策者'],
+        analogy: '在動手改流程前，先畫一張「誰給材料 → 怎麼加工 → 交給誰」的一頁式地圖，確保上下游對齊接口。',
+        desc: '六標準差（Six Sigma）經典高階流程界定工具，快速釐清流程邊界、上下游依賴與交付標準。',
+        usecase: '跨部門 SOP 制定、新業務流程梳理、數位化自動化改造前盤點。',
+        keywords: ['SOP', '流程', 'SIPOC', '上下游', '自動化', '標準化']
+      },
+      {
+        id: 48, code: '#48', category: '敏捷營運', name: 'RACI 權責分工矩陣', en: 'RACI Responsibility Matrix',
+        diagram: 'matrix', axes: ['決策拍板與執行 ↑', '協作諮詢與知會 →'],
+        dims: ['執行者 Responsible (誰來做)', '當責者 Accountable (誰拍板負責)', '諮詢者 Consulted (事先問誰)', '知會者 Informed (事後通知誰)'],
+        exampleDims: ['產品經理與工程師開發上線', '產品總監對最終轉換率負全責', '上線前諮詢資安與法務意見', '上線後同步通知客服與業務團隊'],
+        analogy: '避免「三個和尚沒水喝」或「人人都能否決」：每件事只能有「一個拍板人（A）」，權責清楚專案才推得動。',
+        desc: '消除跨部門專案中常見的推諉扯皮與越權干預，明確定義每個角色在關鍵任務中的參與深度。',
+        usecase: '大型跨部門專案啟動、組織重組權責劃分、減少溝通內耗。',
+        keywords: ['RACI', '權責', '分工', '跨部門', '內耗', '責任']
+      },
+
+      // === 組織領導 (49-55) ===
+      {
+        id: 49, code: '#49', category: '組織領導', name: '黃金圈法則 (Why-How-What)', en: 'The Golden Circle',
+        diagram: 'concentric',
+        dims: ['為什麼 Why (核心信念使命)', '怎麼做 How (獨特方法路徑)', '做什麼 What (具體產品服務)'],
+        exampleDims: ['Why：賦能每個人擁有顧問級商業決策力', 'How：將 55 種商業思維融入直覺視覺引擎', 'What：LeoAiMindSet 智能決策 Web App'],
+        analogy: '偉大的品牌與領袖從「由內而外」溝通：先講你相信什麼（Why）激發認同，最後才介紹你賣什麼（What）。',
+        desc: '西蒙·斯涅克提出的影響力模型，指出人們買單的不是你「做什麼」，而是你「為什麼而做」。',
+        usecase: '品牌故事與願景塑造、團隊激勵演講、融資路演 Pitch。',
+        keywords: ['黃金圈', 'Why', '願景', '使命', '品牌故事', '激勵']
+      },
+      {
+        id: 50, code: '#50', category: '組織領導', name: '科特變革管理八步驟', en: 'Kotter’s 8-Step Change Model',
+        diagram: 'process',
+        dims: ['營造危機感', '組建變革聯盟', '制定願景戰略', '溝通傳達願景', '賦權掃除障礙', '創造短期速勝', '鞏固戰果深化', '融入企業文化'],
+        exampleDims: ['展示 AI 時代不轉型的市佔流失數據', '召集各部門骨幹成立 AI 先鋒隊', '描繪「人機協作效率翻倍」藍圖', '培訓並開放工具消除員工焦慮', '2 週內做出首個自動化成功案例', '將 AI 流程寫入晉升與 SOP 制度'],
+        analogy: '推動公司轉型像把大郵輪轉向：先讓船員知道前面有冰山（危機感），再迅速打贏幾場小勝仗建立信心（短期速勝）。',
+        desc: '系統性引導組織跨越變革阻力、克服員工觀望心態，讓轉型策略真正落地生根。',
+        usecase: '企業 AI 數位轉型、組織架構調整、新管理制度推行。',
+        keywords: ['變革', '轉型', 'AI轉型', '阻力', '文化', '領導']
+      },
+      {
+        id: 51, code: '#51', category: '組織領導', name: '情境領導力模型', en: 'Situational Leadership',
+        diagram: 'matrix', axes: ['支持行為 (鼓勵溝通) ↑', '指導行為 (明確指令) →'],
+        dims: ['S1 指令型 (低能力高意願新人)', 'S2 教練型 (能力不足意願受挫)', 'S3 支持型 (有能力但缺自信)', 'S4 授權型 (高能力高意願大將)'],
+        exampleDims: ['新人剛入職：給清晰 SOP 逐步帶教', '遇瓶頸受挫：既教方法又給予情感打氣', '資深骨幹猶豫：多傾聽鼓勵他自己決定', '頂尖大將：給足目標與資源完全放手'],
+        analogy: '沒有最好的管理風格，只有「最適合當下員工成熟度」的帶人方式：對新手要給地圖，對高手要給舞台。',
+        desc: '根據部屬在特定任務上的「能力」與「意願」，動態切換指揮、輔導、支持與授權四種領導風格。',
+        usecase: '主管帶人技巧提升、新人快速上手、核心骨幹留才與賦能。',
+        keywords: ['領導力', '帶人', '授權', '新人', '管理', '教練']
+      },
+      {
+        id: 52, code: '#52', category: '組織領導', name: '塔克曼團隊發展五階段', en: 'Tuckman’s Stages of Group Development',
+        diagram: 'process',
+        dims: ['形成期 Forming', '風暴期 Storming', '規範期 Norming', '成熟期 Performing', '休整期 Adjourning'],
+        exampleDims: ['新團隊客氣破冰、互相試探', '因分工與意見不合產生激烈爭執', '建立共同工作規則與溝通默契', '高度信任自主協作、產出爆發', '專案圓滿復盤慶祝並沉澱經驗'],
+        analogy: '新組建的團隊吵架（風暴期）不是壞事，而是磨合必經之路；熬過去訂好規則（規範期），戰鬥力才會大爆發。',
+        desc: '揭示團隊從組建到高效產出的心理演變規律，幫助領導者在團隊衝突期保持定力並引導建立規範。',
+        usecase: '新專案小組組建、跨部門虛擬團隊磨合、化解團隊初期衝突。',
+        keywords: ['團隊', '磨合', '衝突', '風暴期', '凝聚力']
+      },
+      {
+        id: 53, code: '#53', category: '組織領導', name: '麥肯錫 7S 組織架構模型', en: 'McKinsey 7-S Framework',
+        diagram: 'pillars',
+        dims: ['戰略 Strategy', '結構 Structure', '制度 Systems', '共同價值觀 Shared Values', '風格 Style', '員工 Staff', '技能 Skills'],
+        exampleDims: ['轉向 AI 訂閱制成長戰略', '拆掉部門牆改為敏捷產品小組', '建立數據驅動的 OKR 考核制度', '以「客戶成功第一」為核心文化', '鼓勵快速試錯的開放式管理', '引進 AI 產品經理與數據人才', '全員具備商業思維與提示詞技能'],
+        analogy: '公司像一台精密機械錶，不僅要有好戰略（硬體），還要有匹配的文化、人才與技能（軟體），七個齒輪咬合才走得準。',
+        desc: '全面診斷組織內部「硬性三要素」與「軟性四要素」是否高度協同，找出戰略執行不力的深層組織病灶。',
+        usecase: '組織全面體檢、併購後文化整合、戰略無法落地的系統診斷。',
+        keywords: ['7S', '組織', '文化', '架構', '制度', '協同']
+      },
+      {
+        id: 54, code: '#54', category: '組織領導', name: '心理安全感高績效團隊', en: 'Psychological Safety (Project Aristotle)',
+        diagram: 'flywheel',
+        dims: ['允許安全地提出質疑與新點子', '把失敗視為數據學習而非懲罰', '成員坦誠暴露問題不掩蓋', '組織快速修正並創造高績效'],
+        exampleDims: ['會議上鼓勵初級員工挑戰主管假設', '實驗失敗時開「無指責復盤會」', '工程師敢第一時間回報潛在風險', '產品缺陷率下降 60% 且創新倍增'],
+        analogy: '就像走鋼索底下有安全網，團隊成員才敢嘗試高難度創新動作，而不會因為怕犯錯而選擇保守平庸。',
+        desc: 'Google 亞里士多德計畫發現高績效團隊的首要關鍵：成員深信在團隊中冒險發言不會遭到羞辱或報復。',
+        usecase: '打造創新文化、打破「報喜不報憂」的官僚風氣、提升團隊凝聚力。',
+        keywords: ['心理安全感', '創新文化', '容錯', '團隊', '溝通']
+      },
+      {
+        id: 55, code: '#55', category: '組織領導', name: '冰山組織文化與能力模型', en: 'Iceberg Model of Culture & Competency',
+        diagram: 'iceberg',
+        dims: ['水面之上 (行為、KPI、制度口號)', '水面之下淺層 (價值觀、獎懲機制)', '水面之下深層 (潛意識假設與心智模式)'],
+        exampleDims: ['表面：貼滿「鼓勵創新」標語與 OKR 看板', '淺層：實際考核卻只看短期營收不允許試錯', '深層：員工內心認為「多做多錯、少做少錯」'],
+        analogy: '想讓冰山移動，不能只敲掉水面上的冰塊（改口號），必須改變水面下的洋流（獎懲機制與底層心智模式）。',
+        desc: '揭示組織變革與人才選拔中「看得見的行為」與「看不見的價值觀/動機」之間的決定性關係。',
+        usecase: '核心人才招聘評估、企業文化重塑、解決制度推行「表面配合、私下抵制」難題。',
+        keywords: ['冰山', '文化', '價值觀', '人才', '招聘', '心智模式']
+      }
+    ];
+
+    const CATEGORIES = ['全部 (55)', '戰略規劃', '產品創新', '行銷變現', '邏輯決策', '敏捷營運', '組織領導'];
+
+    const SCENARIO_PRESETS = {
+      saas: {
+        problem: '我們是一款 B2B 專案協作 SaaS，近期發現免費試用註冊率不錯，但第 14 天付費轉換率只有 3.2%，客戶反映功能太複雜、新手不知從何下手，導致試用第 3 天就大量流失。',
+        industry: 'B2B SaaS / 雲端軟體',
+        audience: '中小企業決策者與團隊主管',
+        depth: '標準實戰（策略畫布 + 行動 KPI）'
+      },
+      redocean: {
+        problem: '我們經營連鎖精品茶飲品牌，目前一級商圈同業競爭極度激烈，大家都在打買一送一價格戰導致毛利大幅萎縮，急需找到差異化突圍方向並提升會員回購率。',
+        industry: '連鎖餐飲 / 實體服務',
+        audience: 'Z世代與千禧年數位消費者',
+        depth: '標準實戰（策略畫布 + 行動 KPI）'
+      },
+      alignment: {
+        problem: '公司業務、產品研發與行銷三個部門目標嚴重脫節：業務抱怨研發做不出客戶要的功能，研發覺得需求天天改，季度戰略目標無法順利落地交付。',
+        industry: 'B2B SaaS / 雲端軟體',
+        audience: '內部跨職能研發與營運團隊',
+        depth: '深度顧問級（含風險盲點與破局實驗）'
+      },
+      ai_pivot: {
+        problem: '我們是一家傳統製造與供應鏈企業，管理層希望導入生成式 AI 提升營運效率，但中階主管與基層員工普遍抱持觀望與抗拒心態，不知道該從哪個業務環節切入才不會浪費預算。',
+        industry: '智慧製造 / 供應鏈',
+        audience: '大型企業採購與 IT 部門',
+        depth: '深度顧問級（含風險盲點與破局實驗）'
+      }
+    };
+
+    // ---------------------------------------------------------
+    // 2. Application State
+    // ---------------------------------------------------------
+    const appState = {
+      activeTab: 'diagnosis',
+      selectedCategory: '全部 (55)',
+      searchQuery: '',
+      recommendations: [],
+      diagnosisSummary: '',
+      currentReport: null,
+      mindmapZoom: 1,
+      history: [],
+      modalModelId: null,
+      modalDiagramMode: 'framework'
+    };
+
+    // ---------------------------------------------------------
+    // 3. Utility & UI Helpers
+    // ---------------------------------------------------------
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        warning: 'bg-amber-600 text-white border-amber-500',
+        info: 'bg-slate-900 dark:bg-indigo-600 text-white border-slate-700'
+      };
+      toast.className = `pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function truncateText(str, maxLen) {
+      if (!str) return '';
+      return str.length > maxLen ? str.slice(0, maxLen - 1) + '…' : str;
+    }
+
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      ['diagnosis', 'library', 'history'].forEach((t) => {
+        const section = document.getElementById(`tab-${t}`);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (section) {
+          section.classList.toggle('hidden', t !== tabName);
+        }
+        if (navBtn) {
+          if (t === tabName) {
+            navBtn.className = 'tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm whitespace-nowrap';
+          } else {
+            navBtn.className = 'tab-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white whitespace-nowrap';
+          }
+        }
+      });
+      if (tabName === 'history') {
+        renderHistoryList();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      showToast(isDark ? '已切換為深色專業模式' : '已切換為明亮清晰模式', 'info');
+    }
+
+    // ---------------------------------------------------------
+    // 4. Upgraded 14-Topology SVG Concept Diagram Engine
+    // ---------------------------------------------------------
+    function renderConceptDiagramSVG(model, mode = 'framework', isLarge = false) {
+      const items = (mode === 'example' && model.exampleDims && model.exampleDims.length)
+        ? model.exampleDims
+        : model.dims;
+
+      const paletteMap = {
+        '戰略規劃': { primary: '#4f46e5', soft: '#eef2ff', stroke: '#818cf8', accent: '#312e81', badge: '#c7d2fe' },
+        '產品創新': { primary: '#059669', soft: '#ecfdf5', stroke: '#34d399', accent: '#064e3b', badge: '#a7f3d0' },
+        '行銷變現': { primary: '#d97706', soft: '#fffbeb', stroke: '#fbbf24', accent: '#78350f', badge: '#fde68a' },
+        '邏輯決策': { primary: '#7c3aed', soft: '#f5f3ff', stroke: '#a78bfa', accent: '#4c1d95', badge: '#ddd6fe' },
+        '敏捷營運': { primary: '#0284c7', soft: '#f0f9ff', stroke: '#38bdf8', accent: '#0c4a6e', badge: '#bae6fd' },
+        '組織領導': { primary: '#e11d48', soft: '#fff1f2', stroke: '#fb7185', accent: '#881337', badge: '#fecdd3' }
+      };
+      const pal = paletteMap[model.category] || paletteMap['戰略規劃'];
+      const maxChars = isLarge ? 16 : 11;
+      const t = (idx, fallback = '') => escapeHtml(truncateText(items[idx] || fallback, maxChars));
+      const modeTag = mode === 'example' ? '💡 白話案例圖解' : '📐 核心結構圖解';
+
+      // 1. 2x2 Matrix with X/Y Axis Labels
+      if (model.diagram === 'matrix') {
+        const yAxis = escapeHtml(truncateText((model.axes && model.axes[0]) || '維度 Y ↑', 14));
+        const xAxis = escapeHtml(truncateText((model.axes && model.axes[1]) || '維度 X →', 14));
+        return `
+          <svg viewBox="0 0 360 195" class="w-full h-auto select-none">
+            <rect x="4" y="4" width="352" height="187" rx="12" fill="${pal.soft}" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <text x="18" y="21" font-size="9" font-weight="700" fill="${pal.primary}">${modeTag}</text>
+            <text x="342" y="21" text-anchor="end" font-size="8.5" font-weight="600" fill="#64748b">Y:${yAxis} | X:${xAxis}</text>
+            <!-- Crosshair Axes -->
+            <line x1="180" y1="30" x2="180" y2="180" stroke="${pal.primary}" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <line x1="20" y1="105" x2="340" y2="105" stroke="${pal.primary}" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <!-- Q1 Top-Left -->
+            <rect x="24" y="34" width="148" height="64" rx="8" fill="#ffffff" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <circle cx="38" cy="48" r="7" fill="${pal.primary}"/><text x="38" y="51" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">1</text>
+            <text x="102" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">${t(0)}</text>
+            <!-- Q2 Top-Right -->
+            <rect x="188" y="34" width="148" height="64" rx="8" fill="#ffffff" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <circle cx="202" cy="48" r="7" fill="${pal.primary}"/><text x="202" y="51" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">2</text>
+            <text x="266" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">${t(1)}</text>
+            <!-- Q3 Bottom-Left -->
+            <rect x="24" y="112" width="148" height="64" rx="8" fill="#ffffff" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <circle cx="38" cy="126" r="7" fill="${pal.stroke}"/><text x="38" y="129" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">3</text>
+            <text x="102" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">${t(2)}</text>
+            <!-- Q4 Bottom-Right -->
+            <rect x="188" y="112" width="148" height="64" rx="8" fill="#ffffff" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <circle cx="202" cy="126" r="7" fill="${pal.stroke}"/><text x="202" y="129" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">4</text>
+            <text x="266" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">${t(3)}</text>
+          </svg>`;
+      }
+
+      // 2. Clockwise Flywheel / Loop with Directional Arrows
+      if (model.diagram === 'flywheel') {
+        return `
+          <svg viewBox="0 0 360 195" class="w-full h-auto select-none">
+            <rect x="4" y="4" width="352" height="187" rx="12" fill="${pal.soft}" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <text x="18" y="21" font-size="9" font-weight="700" fill="${pal.primary}">${modeTag}</text>
+            <text x="342" y="21" text-anchor="end" font-size="8.5" font-weight="600" fill="#64748b">順時針正向循環閉環 ↻</text>
+            <!-- Orbit Ring -->
+            <ellipse cx="180" cy="106" rx="112" ry="54" fill="none" stroke="${pal.primary}" stroke-width="2" stroke-dasharray="5 4"/>
+            <!-- Clockwise Arrows -->
+            <polygon points="184,48 176,43 176,53" fill="${pal.primary}"/>
+            <polygon points="296,108 291,100 301,100" fill="${pal.primary}"/>
+            <polygon points="176,164 184,159 184,169" fill="${pal.primary}"/>
+            <polygon points="64,104 59,112 69,112" fill="${pal.primary}"/>
+            <!-- Center Hub -->
+            <circle cx="180" cy="106" r="24" fill="${pal.primary}"/>
+            <text x="180" y="109" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">複利飛輪</text>
+            <!-- 4 Nodes -->
+            <rect x="115" y="30" width="130" height="28" rx="14" fill="#ffffff" stroke="${pal.primary}" stroke-width="1.3"/>
+            <text x="180" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">01 ${t(0)}</text>
+
+            <rect x="232" y="92" width="118" height="28" rx="14" fill="#ffffff" stroke="${pal.primary}" stroke-width="1.3"/>
+            <text x="291" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">02 ${t(1)}</text>
+
+            <rect x="115" y="154" width="130" height="28" rx="14" fill="#ffffff" stroke="${pal.primary}" stroke-width="1.3"/>
+            <text x="180" y="172" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">03 ${t(2)}</text>
+
+            <rect x="10" y="92" width="118" height="28" rx="14" fill="#ffffff" stroke="${pal.primary}" stroke-width="1.3"/>
+            <text x="69" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">04 ${t(3)}</text>
+          </svg>`;
+      }
+
+      // 3. Conversion Funnel (AARRR, AIDA, VRIO)
+      if (model.diagram === 'funnel') {
+        const count = Math.min(items.length, 5);
+        let layers = '';
+        for (let i = 0; i < count; i++) {
+          const topW = 290 - i * 42;
+          const x = (360 - topW) / 2;
+          const y = 32 + i * 30;
+          const opacity = 1 - i * 0.12;
+          layers += `
+            <rect x="${x}" y="${y}" width="${topW}" height="24" rx="7" fill="${pal.primary}" fill-opacity="${opacity}"/>
+            <text x="180" y="${y + 16}" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">${i + 1}. ${t(i)}</text>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 360 195" class="w-full h-auto select-none">
+            <rect x="4" y="4" width="352" height="187" rx="12" fill="${pal.soft}" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <text x="18" y="21" font-size="9" font-weight="700" fill="${pal.primary}">${modeTag}</text>
+            <text x="342" y="21" text-anchor="end" font-size="8.5" font-weight="600" fill="#64748b">層層篩選與轉換漏斗 ▼</text>
+            ${layers}
+          </svg>`;
+      }
+
+      // 4. Horizontal Process Steps (Design Thinking, Value Chain, STP, 5 Whys, Kotter)
+      if (model.diagram === 'process') {
+        const count = Math.min(items.length, 5);
+        const gap = 8;
+        const boxW = (324 - gap * (count - 1)) / count;
+        let nodes = '';
+        for (let i = 0; i < count; i++) {
+          const x = 18 + i * (boxW + gap);
+          nodes += `
+            <rect x="${x}" y="52" width="${boxW}" height="106" rx="10" fill="#ffffff" stroke="${pal.primary}" stroke-width="1.3"/>
+            <rect x="${x}" y="52" width="${boxW}" height="24" rx="8" fill="${pal.primary}"/>
+            <text x="${x + boxW / 2}" y="68" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">STEP ${i + 1}</text>
+            <text x="${x + boxW / 2}" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">${escapeHtml(truncateText(items[i], count >= 5 ? 7 : 10))}</text>
+            ${i < count - 1 ? `<text x="${x + boxW + gap / 2}" y="108" text-anchor="middle" font-size="11" font-weight="900" fill="${pal.primary}">→</text>` : ''}
+          `;
+        }
+        return `
+          <svg viewBox="0 0 360 195" class="w-full h-auto select-none">
+            <rect x="4" y="4" width="352" height="187" rx="12" fill="${pal.soft}" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <text x="18" y="21" font-size="9" font-weight="700" fill="${pal.primary}">${modeTag}</text>
+            <text x="342" y="21" text-anchor="end" font-size="8.5" font-weight="600" fill="#64748b">階段推進演進路徑 →</text>
+            ${nodes}
+          </svg>`;
+      }
+
+      // 5. Fishbone Diagram (#35)
+      if (model.diagram === 'fishbone') {
+        return `
+          <svg viewBox="0 0 360 195" class="w-full h-auto select-none">
+            <rect x="4" y="4" width="352" height="187" rx="12" fill="${pal.soft}" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <text x="18" y="21" font-size="9" font-weight="700" fill="${pal.primary}">${modeTag}</text>
+            <text x="342" y="21" text-anchor="end" font-size="8.5" font-weight="600" fill="#64748b">多維要因匯聚核心結果</text>
+            <!-- Main Spine -->
+            <line x1="26" y1="105" x2="265" y2="105" stroke="${pal.primary}" stroke-width="3"/>
+            <!-- Fish Tail -->
+            <polygon points="16,90 32,105 16,120" fill="${pal.stroke}"/>
+            <!-- Fish Head (Effect) -->
+            <path d="M265,75 Q335,105 265,135 Z" fill="${pal.primary}"/>
+            <text x="292" y="108" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">核心問題</text>
+            <!-- Top Ribs -->
+            <line x1="65" y1="45" x2="95" y2="105" stroke="${pal.primary}" stroke-width="1.6"/>
+            <rect x="26" y="32" width="76" height="20" rx="6" fill="#fff" stroke="${pal.stroke}"/>
+            <text x="64" y="45" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">${t(0)}</text>
+
+            <line x1="145" y1="45" x2="175" y2="105" stroke="${pal.primary}" stroke-width="1.6"/>
+            <rect x="108" y="32" width="76" height="20" rx="6" fill="#fff" stroke="${pal.stroke}"/>
+            <text x="146" y="45" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">${t(1)}</text>
+
+            <line x1="220" y1="45" x2="245" y2="105" stroke="${pal.primary}" stroke-width="1.6"/>
+            <rect x="188" y="32" width="76" height="20" rx="6" fill="#fff" stroke="${pal.stroke}"/>
+            <text x="226" y="45" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">${t(2)}</text>
+
+            <!-- Bottom Ribs -->
+            <line x1="85" y1="162" x2="115" y2="105" stroke="${pal.primary}" stroke-width="1.6"/>
+            <rect x="44" y="160" width="84" height="20" rx="6" fill="#fff" stroke="${pal.stroke}"/>
+            <text x="86" y="173" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">${t(3)}</text>
+
+            <line x1="175" y1="162" x2="205" y2="105" stroke="${pal.primary}" stroke-width="1.6"/>
+            <rect x="138" y="160" width="84" height="20" rx="6" fill="#fff" stroke="${pal.stroke}"/>
+            <text x="180" y="173" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">${t(4)}</text>
+          </svg>`;
+      }
+
+      // 6. Double Diamond (#18)
+      if (model.diagram === 'double_diamond') {
+        return `
+          <svg viewBox="0 0 360 195" class="w-full h-auto select-none">
+            <rect x="4" y="4" width="352" height="187" rx="12" fill="${pal.soft}" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <text x="18" y="21" font-size="9" font-weight="700" fill="${pal.primary}">${modeTag}</text>
+            <text x="342" y="21" text-anchor="end" font-size="8.5" font-weight="600" fill="#64748b">發散 → 收斂 → 再發散 → 再收斂</text>
+            <!-- Diamond 1 -->
+            <polygon points="24,105 102,42 180,105 102,168" fill="#ffffff" stroke="${pal.primary}" stroke-width="2"/>
+            <line x1="102" y1="42" x2="102" y2="168" stroke="${pal.stroke}" stroke-dasharray="3 3"/>
+            <text x="68" y="102" text-anchor="middle" font-size="9" font-weight="700" fill="${pal.primary}">發散探索</text>
+            <text x="68" y="116" text-anchor="middle" font-size="8.5" font-weight="600" fill="#334155">${escapeHtml(truncateText(items[0], 8))}</text>
+            <text x="136" y="102" text-anchor="middle" font-size="9" font-weight="700" fill="${pal.primary}">收斂定義</text>
+            <text x="136" y="116" text-anchor="middle" font-size="8.5" font-weight="600" fill="#334155">${escapeHtml(truncateText(items[1], 8))}</text>
+            <!-- Diamond 2 -->
+            <polygon points="180,105 258,42 336,105 258,168" fill="#ffffff" stroke="${pal.primary}" stroke-width="2"/>
+            <line x1="258" y1="42" x2="258" y2="168" stroke="${pal.stroke}" stroke-dasharray="3 3"/>
+            <text x="224" y="102" text-anchor="middle" font-size="9" font-weight="700" fill="${pal.primary}">發散發展</text>
+            <text x="224" y="116" text-anchor="middle" font-size="8.5" font-weight="600" fill="#334155">${escapeHtml(truncateText(items[2], 8))}</text>
+            <text x="292" y="102" text-anchor="middle" font-size="9" font-weight="700" fill="${pal.primary}">收斂交付</text>
+            <text x="292" y="116" text-anchor="middle" font-size="8.5" font-weight="600" fill="#334155">${escapeHtml(truncateText(items[3], 8))}</text>
+          </svg>`;
+      }
+
+      // 7. Value Proposition Canvas: Square + Circle Fit (#14)
+      if (model.diagram === 'vpc') {
+        return `
+          <svg viewBox="0 0 360 195" class="w-full h-auto select-none">
+            <rect x="4" y="4" width="352" height="187" rx="12" fill="${pal.soft}" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <text x="18" y="21" font-size="9" font-weight="700" fill="${pal.primary}">${modeTag}</text>
+            <text x="342" y="21" text-anchor="end" font-size="8.5" font-weight="600" fill="#64748b">產品價值地圖 ⇄ 顧客輪廓契合</text>
+            <!-- Left Square (Value Map) -->
+            <rect x="22" y="38" width="132" height="136" rx="12" fill="#ffffff" stroke="${pal.primary}" stroke-width="2"/>
+            <text x="88" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="${pal.primary}">價值地圖 (產品)</text>
+            <rect x="32" y="66" width="112" height="28" rx="6" fill="${pal.soft}"/>
+            <text x="88" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">${t(0)}</text>
+            <rect x="32" y="100" width="112" height="28" rx="6" fill="${pal.soft}"/>
+            <text x="88" y="118" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">${t(1)}</text>
+            <rect x="32" y="134" width="112" height="28" rx="6" fill="${pal.soft}"/>
+            <text x="88" y="152" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">${t(2)}</text>
+
+            <!-- Center Fit Arrows -->
+            <text x="180" y="102" text-anchor="middle" font-size="14" font-weight="900" fill="${pal.primary}">⇄</text>
+            <text x="180" y="118" text-anchor="middle" font-size="8" font-weight="800" fill="${pal.primary}">FIT 契合</text>
+
+            <!-- Right Circle (Customer Profile) -->
+            <circle cx="272" cy="106" r="68" fill="#ffffff" stroke="${pal.primary}" stroke-width="2"/>
+            <text x="272" y="58" text-anchor="middle" font-size="9.5" font-weight="800" fill="${pal.primary}">顧客輪廓</text>
+            <text x="272" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">🎯 ${t(3)}</text>
+            <text x="272" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="#e11d48">😣 ${t(4)}</text>
+            <text x="272" y="134" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">✨ ${t(5)}</text>
+          </svg>`;
+      }
+
+      // 8. 3C Strategic Triangle (#30)
+      if (model.diagram === 'triangle') {
+        return `
+          <svg viewBox="0 0 360 195" class="w-full h-auto select-none">
+            <rect x="4" y="4" width="352" height="187" rx="12" fill="${pal.soft}" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <text x="18" y="21" font-size="9" font-weight="700" fill="${pal.primary}">${modeTag}</text>
+            <text x="342" y="21" text-anchor="end" font-size="8.5" font-weight="600" fill="#64748b">戰略鐵三角動態平衡</text>
+            <!-- Triangle -->
+            <polygon points="180,44 74,162 286,162" fill="#ffffff" stroke="${pal.primary}" stroke-width="2.2"/>
+            <!-- Center Sweet Spot -->
+            <circle cx="180" cy="118" r="28" fill="${pal.primary}"/>
+            <text x="180" y="116" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">差異化</text>
+            <text x="180" y="128" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">勝出交集</text>
+            <!-- 3 Vertices -->
+            <rect x="115" y="28" width="130" height="24" rx="12" fill="${pal.primary}"/>
+            <text x="180" y="44" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">${t(0)}</text>
+
+            <rect x="18" y="154" width="132" height="24" rx="12" fill="#fff" stroke="${pal.primary}" stroke-width="1.5"/>
+            <text x="84" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">${t(1)}</text>
+
+            <rect x="210" y="154" width="132" height="24" rx="12" fill="#fff" stroke="${pal.primary}" stroke-width="1.5"/>
+            <text x="276" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">${t(2)}</text>
+          </svg>`;
+      }
+
+      // 9. Customer Journey Wave Timeline (#17)
+      if (model.diagram === 'journey') {
+        return `
+          <svg viewBox="0 0 360 195" class="w-full h-auto select-none">
+            <rect x="4" y="4" width="352" height="187" rx="12" fill="${pal.soft}" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <text x="18" y="21" font-size="9" font-weight="700" fill="${pal.primary}">${modeTag}</text>
+            <text x="342" y="21" text-anchor="end" font-size="8.5" font-weight="600" fill="#64748b">接觸點情緒曲線（識別痛點低谷）</text>
+            <!-- Baseline -->
+            <line x1="24" y1="108" x2="336" y2="108" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+            <!-- Emotion Wave -->
+            <path d="M 45 92 Q 112 72, 180 144 T 315 68" fill="none" stroke="${pal.primary}" stroke-width="3"/>
+            <!-- Nodes -->
+            <circle cx="45" cy="92" r="6" fill="${pal.primary}"/>
+            <text x="45" y="48" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">${escapeHtml(truncateText(items[0], 7))}</text>
+
+            <circle cx="112" cy="82" r="6" fill="${pal.primary}"/>
+            <text x="112" y="48" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">${escapeHtml(truncateText(items[1], 7))}</text>
+
+            <!-- Pain Valley -->
+            <circle cx="180" cy="144" r="7" fill="#e11d48"/>
+            <rect x="132" y="156" width="96" height="22" rx="6" fill="#ffe4e6" stroke="#fb7185"/>
+            <text x="180" y="170" text-anchor="middle" font-size="8.5" font-weight="800" fill="#be123c">痛點:${escapeHtml(truncateText(items[2], 7))}</text>
+
+            <circle cx="248" cy="98" r="6" fill="${pal.primary}"/>
+            <text x="248" y="48" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">${escapeHtml(truncateText(items[3], 7))}</text>
+
+            <circle cx="315" cy="68" r="6" fill="#059669"/>
+            <text x="315" y="48" text-anchor="middle" font-size="8.5" font-weight="700" fill="#047857">${escapeHtml(truncateText(items[4], 7))}</text>
+          </svg>`;
+      }
+
+      // 10. Pareto 80/20 Leverage Comparison (#36 & #29)
+      if (model.diagram === 'pareto') {
+        return `
+          <svg viewBox="0 0 360 195" class="w-full h-auto select-none">
+            <rect x="4" y="4" width="352" height="187" rx="12" fill="${pal.soft}" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <text x="18" y="21" font-size="9" font-weight="700" fill="${pal.primary}">${modeTag}</text>
+            <text x="342" y="21" text-anchor="end" font-size="8.5" font-weight="600" fill="#64748b">非對稱高槓桿投入產出比</text>
+            <!-- Left 20% Input -->
+            <rect x="26" y="96" width="118" height="74" rx="10" fill="#ffffff" stroke="${pal.primary}" stroke-width="2"/>
+            <text x="85" y="122" text-anchor="middle" font-size="16" font-weight="900" fill="${pal.primary}">20% 關鍵</text>
+            <text x="85" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">${t(0)}</text>
+            <!-- Leverage Arrow -->
+            <text x="168" y="124" text-anchor="middle" font-size="18" font-weight="900" fill="${pal.primary}">➔</text>
+            <text x="168" y="140" text-anchor="middle" font-size="8" font-weight="700" fill="#64748b">撬動放大</text>
+            <!-- Right 80% Output -->
+            <rect x="192" y="40" width="142" height="130" rx="12" fill="${pal.primary}"/>
+            <text x="263" y="84" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">80% 成果</text>
+            <text x="263" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="#e0e7ff">${t(1)}</text>
+          </svg>`;
+      }
+
+      // 11. Pyramid Hierarchy (#25, #32)
+      if (model.diagram === 'pyramid') {
+        const count = Math.min(items.length, 5);
+        let levels = '';
+        for (let i = 0; i < count; i++) {
+          const w = 90 + i * 50;
+          const x = (360 - w) / 2;
+          const y = 32 + i * 30;
+          const opacity = 1 - i * 0.13;
+          levels += `
+            <rect x="${x}" y="${y}" width="${w}" height="24" rx="6" fill="${pal.primary}" fill-opacity="${opacity}"/>
+            <text x="180" y="${y + 16}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">${t(i)}</text>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 360 195" class="w-full h-auto select-none">
+            <rect x="4" y="4" width="352" height="187" rx="12" fill="${pal.soft}" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <text x="18" y="21" font-size="9" font-weight="700" fill="${pal.primary}">${modeTag}</text>
+            <text x="342" y="21" text-anchor="end" font-size="8.5" font-weight="600" fill="#64748b">由上而下層級結構 ▲</text>
+            ${levels}
+          </svg>`;
+      }
+
+      // 12. Concentric Golden Circle (#24, #49)
+      if (model.diagram === 'concentric') {
+        return `
+          <svg viewBox="0 0 360 195" class="w-full h-auto select-none">
+            <rect x="4" y="4" width="352" height="187" rx="12" fill="${pal.soft}" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <text x="18" y="21" font-size="9" font-weight="700" fill="${pal.primary}">${modeTag}</text>
+            <text x="342" y="21" text-anchor="end" font-size="8.5" font-weight="600" fill="#64748b">由內而外核心驅動 ◎</text>
+            <circle cx="115" cy="108" r="68" fill="#ffffff" stroke="${pal.stroke}" stroke-width="2"/>
+            <circle cx="115" cy="108" r="46" fill="${pal.badge}" stroke="${pal.primary}" stroke-width="1.5"/>
+            <circle cx="115" cy="108" r="24" fill="${pal.primary}"/>
+            <text x="115" y="111" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">核心</text>
+            <!-- Right Labels -->
+            <rect x="200" y="44" width="142" height="32" rx="8" fill="${pal.primary}"/>
+            <text x="271" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">1. ${t(0)}</text>
+            <rect x="200" y="88" width="142" height="32" rx="8" fill="#ffffff" stroke="${pal.primary}" stroke-width="1.5"/>
+            <text x="271" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">2. ${t(1)}</text>
+            <rect x="200" y="132" width="142" height="32" rx="8" fill="#ffffff" stroke="${pal.stroke}" stroke-width="1.5"/>
+            <text x="271" y="152" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">3. ${t(2)}</text>
+          </svg>`;
+      }
+
+      // 13. Symmetric Hub & Spokes (#02, #03 PESTEL, #38 Six Hats)
+      if (model.diagram === 'hub') {
+        const centerLabel = escapeHtml(truncateText(model.hubCenter || '核心議題', 10));
+        const count = Math.min(items.length, 6);
+        const coords = [
+          [75, 48], [285, 48],
+          [55, 108], [305, 108],
+          [75, 166], [285, 166]
+        ];
+        let spokes = '';
+        for (let i = 0; i < count; i++) {
+          const [cx, cy] = coords[i];
+          spokes += `
+            <line x1="180" y1="108" x2="${cx}" y2="${cy}" stroke="${pal.stroke}" stroke-width="1.5"/>
+            <rect x="${cx - 48}" y="${cy - 14}" width="96" height="28" rx="8" fill="#ffffff" stroke="${pal.primary}" stroke-width="1.3"/>
+            <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">${t(i)}</text>
+          `;
+        }
+        return `
+          <svg viewBox="0 0 360 195" class="w-full h-auto select-none">
+            <rect x="4" y="4" width="352" height="187" rx="12" fill="${pal.soft}" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <text x="18" y="21" font-size="9" font-weight="700" fill="${pal.primary}">${modeTag}</text>
+            <text x="342" y="21" text-anchor="end" font-size="8.5" font-weight="600" fill="#64748b">中心議題與多維力場環繞</text>
+            ${spokes}
+            <circle cx="180" cy="108" r="34" fill="${pal.primary}"/>
+            <text x="180" y="111" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">${centerLabel}</text>
+          </svg>`;
+      }
+
+      // 14. Iceberg Above/Below Waterline (#31, #55)
+      if (model.diagram === 'iceberg') {
+        return `
+          <svg viewBox="0 0 360 195" class="w-full h-auto select-none">
+            <rect x="4" y="4" width="352" height="187" rx="12" fill="${pal.soft}" stroke="${pal.stroke}" stroke-width="1.2"/>
+            <text x="18" y="21" font-size="9" font-weight="700" fill="${pal.primary}">${modeTag}</text>
+            <!-- Waterline -->
+            <rect x="4" y="84" width="352" height="107" rx="10" fill="${pal.primary}" fill-opacity="0.14"/>
+            <line x1="12" y1="84" x2="348" y2="84" stroke="${pal.primary}" stroke-width="2" stroke-dasharray="5 3"/>
+            <!-- Iceberg Polygon -->
+            <polygon points="110,34 150,84 175,174 45,174 70,84" fill="#ffffff" stroke="${pal.primary}" stroke-width="2"/>
+            <text x="110" y="68" text-anchor="middle" font-size="9" font-weight="800" fill="${pal.primary}">表面現象</text>
+            <text x="110" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="${pal.accent}">底層本質</text>
+            <!-- Right Callouts -->
+            <rect x="186" y="42" width="154" height="32" rx="8" fill="#ffffff" stroke="${pal.stroke}"/>
+            <text x="263" y="62" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">👁️ ${t(0)}</text>
+
+            <rect x="186" y="96" width="154" height="32" rx="8" fill="#ffffff" stroke="${pal.primary}"/>
+            <text x="263" y="116" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">🔍 ${t(1)}</text>
+
+            <rect x="186" y="138" width="154" height="32" rx="8" fill="${pal.primary}"/>
+            <text x="263" y="158" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">⚓ ${t(2)}</text>
+          </svg>`;
+      }
+
+      // 15. Multi-Pillar Canvas (Default for #33, #41, #53)
+      const pillarCount = Math.min(items.length, 4);
+      const pW = (320 - (pillarCount - 1) * 8) / pillarCount;
+      let pillarsHtml = '';
+      for (let i = 0; i < pillarCount; i++) {
+        const px = 20 + i * (pW + 8);
+        pillarsHtml += `
+          <rect x="${px}" y="44" width="${pW}" height="128" rx="10" fill="#ffffff" stroke="${pal.primary}" stroke-width="1.4"/>
+          <rect x="${px}" y="44" width="${pW}" height="24" rx="8" fill="${pal.primary}"/>
+          <text x="${px + pW / 2}" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">維度 ${i + 1}</text>
+          <text x="${px + pW / 2}" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">${escapeHtml(truncateText(items[i], 9))}</text>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 360 195" class="w-full h-auto select-none">
+          <rect x="4" y="4" width="352" height="187" rx="12" fill="${pal.soft}" stroke="${pal.stroke}" stroke-width="1.2"/>
+          <text x="18" y="21" font-size="9" font-weight="700" fill="${pal.primary}">${modeTag}</text>
+          <text x="342" y="21" text-anchor="end" font-size="8.5" font-weight="600" fill="#64748b">多維度結構化策略畫布</text>
+          ${pillarsHtml}
+        </svg>`;
+    }
+
+    // ---------------------------------------------------------
+    // 5. Semantic Ranking & Strategy Generation Engine
+    // ---------------------------------------------------------
+    function rankModelsForProblem(problem, industry, audience, overrideId = 'auto') {
+      const text = `${problem} ${industry} ${audience}`.toLowerCase();
+
+      const scored = BUSINESS_MODELS.map((model) => {
+        let score = 68 + ((model.id * 7) % 14);
+        let matchedKeywords = [];
+
+        model.keywords.forEach((kw) => {
+          if (text.includes(kw.toLowerCase())) {
+            score += 11;
+            matchedKeywords.push(kw);
+          }
+        });
+
+        // Domain heuristics
+        if (text.includes('流失') || text.includes('轉換') || text.includes('試用') || text.includes('新手')) {
+          if ([26, 17, 11, 19, 14].includes(model.id)) score += 18;
+        }
+        if (text.includes('紅海') || text.includes('價格戰') || text.includes('競爭') || text.includes('突圍')) {
+          if ([6, 2, 30, 21, 24].includes(model.id)) score += 18;
+        }
+        if (text.includes('跨部門') || text.includes('對齊') || text.includes('脫節') || text.includes('協作')) {
+          if ([41, 48, 38, 45, 53].includes(model.id)) score += 18;
+        }
+        if (text.includes('ai') || text.includes('轉型') || text.includes('抗拒') || text.includes('導入')) {
+          if ([50, 9, 12, 31, 55].includes(model.id)) score += 18;
+        }
+
+        const cappedScore = Math.min(99, score);
+        const reason = matchedKeywords.length > 0
+          ? `精準命中「${matchedKeywords.slice(0, 2).join('、')}」核心痛點，適合為${industry}建立結構化破局路徑。`
+          : `針對${audience}的決策場景，能從「${model.category}」維度系統性拆解執行盲點。`;
+
+        return { model, score: cappedScore, reason };
+      });
+
+      scored.sort((a, b) => b.score - a.score);
+
+      if (overrideId !== 'auto') {
+        const chosen = scored.find((s) => String(s.model.id) === String(overrideId));
+        if (chosen) {
+          chosen.score = 99;
+          chosen.reason = `使用者指定套用模型，已針對「${industry}」與「${audience}」深度客製化策略圖譜。`;
+          const others = scored.filter((s) => s.model.id !== chosen.model.id).slice(0, 2);
+          return [chosen, ...others];
+        }
+      }
+
+      return scored.slice(0, 3);
+    }
+
+    function buildDiagnosisSummary(problem, industry, audience, topMatch) {
+      return `針對「${industry}」面向「${audience}」的商業情境，系統診斷核心瓶頸集中於「價值傳遞對齊與關鍵轉換節點優化」。首推採用【${topMatch.model.name}（${topMatch.model.en}）】（契合度 ${topMatch.score}%），透過「${topMatch.model.dims.slice(0, 3).join(' → ')}」結構化重塑執行優先級，避免資源分散於低效動作。`;
+    }
+
+    function generateStrategyReport(model, problem, industry, audience, depth) {
+      const shortProblem = truncateText(problem.trim(), 48);
+      const isDeep = depth.includes('深度');
+
+      const canvasBlocks = model.dims.map((dim, idx) => {
+        const exampleHint = model.exampleDims && model.exampleDims[idx] ? model.exampleDims[idx] : '';
+        const actionFocus = idx === 0
+          ? `聚焦「${shortProblem}」中最具槓桿效益的突破口，優先在 14 天內完成驗證。`
+          : idx === 1
+          ? `針對「${audience}」的真實行為阻力進行拆解，減少跨環節摩擦損耗。`
+          : idx === 2
+          ? `結合「${industry}」標竿做法與「${exampleHint}」建立差異化競爭門檻。`
+          : `設立量化追蹤儀表板，將成功經驗沉澱為團隊標準化作業流程（SOP）。`;
+
+        return {
+          title: dim,
+          tag: `核心維度 0${idx + 1}`,
+          insight: `結合實務參考（${exampleHint}），在當前情境下應重新校準「${dim}」的資源投入比例。`,
+          action: actionFocus
+        };
+      });
+
+      const actions = [
+        {
+          id: 'act-1',
+          priority: 'P0',
+          title: `盤點並鎖定【${model.dims[0]}】的核心基準數據`,
+          detail: `針對「${audience}」收集近 30 天真實行為與流失斷點，建立改善前基準線（Baseline）。`,
+          kpi: '完成 100% 關鍵節點數據埋點與診斷報告',
+          done: false
+        },
+        {
+          id: 'act-2',
+          priority: 'P0',
+          title: `啟動【${model.dims[1] || model.dims[0]}】最小可行性破局實驗`,
+          detail: `圍繞「${shortProblem}」設計低成本快速驗證方案，在 2 週衝刺週期內完成 A/B 對照測試。`,
+          kpi: '核心指標轉換率或效率提升 ≥ 25%',
+          done: false
+        },
+        {
+          id: 'act-3',
+          priority: 'P1',
+          title: `對齊跨職能團隊執行【${model.dims[2] || model.dims[0]}】`,
+          detail: `召開 30 分鐘跨部門對齊會議，明確定義 RACI 權責分工與每週檢核節奏。`,
+          kpi: '跨部門需求交付週期縮短 30%',
+          done: false
+        },
+        {
+          id: 'act-4',
+          priority: 'P2',
+          title: `建立【${model.name}】複利飛輪與標準化 SOP`,
+          detail: isDeep
+            ? `將驗證有效的策略寫入公司知識庫，並建立月度風險盲點掃描與季度戰略復盤機制。`
+            : `將成功實驗結果標準化，擴大推廣至全線產品與客群。`,
+          kpi: '季度留存率與整體 ROI 穩定達成目標值',
+          done: false
+        }
+      ];
+
+      const risks = [
+        {
+          title: '盲點一：過度追求功能堆砌而忽略核心痛點',
+          desc: `在「${industry}」中常見陷阱是同時啟動過多優化項目，建議嚴守 80/20 法則，先打穿單一最高價值場景。`
+        },
+        {
+          title: '盲點二：缺少量化驗證指標導致執行走樣',
+          desc: `套用「${model.name}」時，務必為每個象限或階段綁定明確負責人與截止日期，避免停留在紙上談兵。`
+        }
+      ];
+
+      return {
+        uid: Date.now() + '-' + model.id,
+        timestamp: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }),
+        problem,
+        industry,
+        audience,
+        depth,
+        model,
+        canvasBlocks,
+        actions,
+        risks,
+        advisorTip: `運用【${model.name}】的最大關鍵在於「取捨」——不僅要決定做什麼，更要勇敢決定「不做什麼」，把 80% 資源集中在前兩項 P0 行動上。`
+      };
+    }
+
+    // ---------------------------------------------------------
+    // 6. Rendering Functions (Recommendations, Canvas, Mindmap)
+    // ---------------------------------------------------------
+    function applyPreset(key) {
+      const preset = SCENARIO_PRESETS[key];
+      if (!preset) return;
+      document.getElementById('problem-input').value = preset.problem;
+      document.getElementById('param-industry').value = preset.industry;
+      document.getElementById('param-audience').value = preset.audience;
+      document.getElementById('param-depth').value = preset.depth;
+      document.getElementById('param-model-override').value = 'auto';
+      showToast('已帶入實戰情境範本，正在為您生成分析圖譜...', 'info');
+      runDiagnosis();
+    }
+
+    function runDiagnosis() {
+      const problem = document.getElementById('problem-input').value.trim();
+      if (!problem) {
+        showToast('請先輸入您面臨的商業問題或選擇上方快速情境！', 'warning');
+        document.getElementById('problem-input').focus();
+        return;
+      }
+
+      const industry = document.getElementById('param-industry').value;
+      const audience = document.getElementById('param-audience').value;
+      const depth = document.getElementById('param-depth').value;
+      const overrideId = document.getElementById('param-model-override').value;
+
+      const ranked = rankModelsForProblem(problem, industry, audience, overrideId);
+      appState.recommendations = ranked;
+      appState.diagnosisSummary = buildDiagnosisSummary(problem, industry, audience, ranked[0]);
+
+      renderRecommendations(ranked);
+      const report = generateStrategyReport(ranked[0].model, problem, industry, audience, depth);
+      applyAnalysisResult(report, true);
+
+      document.getElementById('recommendations-section').classList.remove('hidden');
+      document.getElementById('result-canvas-section').classList.remove('hidden');
+      showToast(`診斷完成！已為您生成【${ranked[0].model.name}】策略圖譜`, 'success');
+    }
+
+    function renderRecommendations(ranked) {
+      document.getElementById('diagnosis-summary-text').textContent = appState.diagnosisSummary;
+      const container = document.getElementById('top3-cards-container');
+      container.innerHTML = ranked.map((item, idx) => {
+        const isActive = appState.currentReport && appState.currentReport.model.id === item.model.id;
+        return `
+          <div onclick="selectRecommendedModel(${item.model.id})" class="cursor-pointer rounded-2xl p-4 border transition-all ${isActive ? 'bg-indigo-50/90 dark:bg-indigo-950/60 border-indigo-500 ring-2 ring-indigo-500/30 shadow-md' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-300'}">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${idx === 0 ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/70 dark:text-amber-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}">
+                TOP ${idx + 1} • ${item.model.category}
+              </span>
+              <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">契合度 ${item.score}%</span>
+            </div>
+            <h4 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">${item.model.code} ${item.model.name}</h4>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-2">${item.model.en}</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">${item.reason}</p>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+              <button type="button" onclick="event.stopPropagation(); openModelModal(${item.model.id})" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+                <i data-lucide="eye" class="w-3 h-3"></i> 基礎範例圖
+              </button>
+              <span class="text-[11px] font-semibold ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'}">
+                ${isActive ? '● 檢視中' : '點擊切換視角 →'}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function selectRecommendedModel(modelId) {
+      const found = BUSINESS_MODELS.find((m) => m.id === modelId);
+      if (!found) return;
+      const problem = document.getElementById('problem-input').value.trim() || SCENARIO_PRESETS.saas.problem;
+      const industry = document.getElementById('param-industry').value;
+      const audience = document.getElementById('param-audience').value;
+      const depth = document.getElementById('param-depth').value;
+
+      const report = generateStrategyReport(found, problem, industry, audience, depth);
+      applyAnalysisResult(report, true);
+      renderRecommendations(appState.recommendations);
+      showToast(`已切換至【${found.name}】策略視角`, 'info');
+    }
+
+    function applyAnalysisResult(report, saveToHistory = true) {
+      appState.currentReport = report;
+
+      if (saveToHistory) {
+        const existsIdx = appState.history.findIndex((h) => h.model.id === report.model.id && h.problem === report.problem);
+        if (existsIdx >= 0) {
+          appState.history[existsIdx] = report;
+        } else {
+          appState.history.unshift(report);
+        }
+        document.getElementById('history-count-badge').textContent = appState.history.length;
+      }
+
+      document.getElementById('active-model-badge').textContent = `${report.model.code} 推薦策略模型`;
+      document.getElementById('active-model-category').textContent = report.model.category;
+      document.getElementById('active-model-title').textContent = `${report.model.name}（${report.model.en}）`;
+      document.getElementById('active-model-subtitle').textContent = `適用場景：${report.industry} • 目標客群：${report.audience}`;
+
+      renderStructuredCanvas(report);
+      renderMindmapSVG(report);
+      renderActionRoadmap(report);
+      renderRisksAndAdvice(report);
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderStructuredCanvas(report) {
+      const container = document.getElementById('structured-canvas');
+      const label = document.getElementById('canvas-layout-label');
+      const diagram = report.model.diagram;
+
+      const accentBorders = [
+        'border-t-4 border-t-indigo-500',
+        'border-t-4 border-t-emerald-500',
+        'border-t-4 border-t-amber-500',
+        'border-t-4 border-t-violet-500',
+        'border-t-4 border-t-sky-500',
+        'border-t-4 border-t-rose-500'
+      ];
+
+      if (diagram === 'matrix') {
+        label.textContent = `四象限策略矩陣 • ${(report.model.axes || []).join(' × ')}`;
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${report.canvasBlocks.map((b, i) => `
+              <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-2 ${accentBorders[i % accentBorders.length]}">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">象限 0${i + 1}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-500">${b.tag}</span>
+                </div>
+                <h4 class="font-extrabold text-base text-slate-900 dark:text-white">${b.title}</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${b.insight}</p>
+                <div class="pt-2 border-t border-slate-200/70 dark:border-slate-700 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                  ▶ 落地建議：${b.action}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (diagram === 'funnel' || diagram === 'process') {
+        label.textContent = diagram === 'funnel' ? '階段轉換篩選漏斗' : '線性階段推進路線';
+        container.innerHTML = `
+          <div class="space-y-3">
+            ${report.canvasBlocks.map((b, i) => `
+              <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                    0${i + 1}
+                  </div>
+                  <div class="space-y-1">
+                    <h4 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">${b.title}</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${b.insight}</p>
+                  </div>
+                </div>
+                <div class="md:w-72 shrink-0 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                  🎯 ${b.action}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      label.textContent = '多維度結構化策略支柱畫布';
+      container.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${report.canvasBlocks.map((b, i) => `
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-2 ${accentBorders[i % accentBorders.length]}">
+              <div class="text-[11px] font-bold text-slate-400 uppercase">${b.tag}</div>
+              <h4 class="font-extrabold text-base text-slate-900 dark:text-white">${b.title}</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${b.insight}</p>
+              <div class="pt-2 border-t border-slate-200/70 dark:border-slate-700 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                ⚡ ${b.action}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderMindmapSVG(report) {
+      const container = document.getElementById('mindmap-container');
+      const blocks = report.canvasBlocks;
+      const nodeH = 74;
+      const svgH = Math.max(300, blocks.length * nodeH + 40);
+      const centerY = svgH / 2;
+
+      const rootLabel = escapeHtml(truncateText(report.model.name, 14));
+      const problemLabel = escapeHtml(truncateText(report.problem, 16));
+
+      let branches = '';
+      blocks.forEach((b, idx) => {
+        const y = 38 + idx * nodeH;
+        const dimTitle = escapeHtml(truncateText(b.title, 15));
+        const actionShort = escapeHtml(truncateText(b.action.replace('▶ 落地建議：', ''), 24));
+        branches += `
+          <!-- Root to Dimension Curve -->
+          <path d="M 235 ${centerY} C 300 ${centerY}, 310 ${y + 18}, 365 ${y + 18}" fill="none" stroke="#818cf8" stroke-width="2"/>
+          <rect x="365" y="${y}" width="175" height="36" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+          <text x="452" y="${y + 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e1b4b">${dimTitle}</text>
+
+          <!-- Dimension to Leaf Curve -->
+          <path d="M 540 ${y + 18} C 570 ${y + 18}, 575 ${y + 18}, 605 ${y + 18}" fill="none" stroke="#34d399" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <rect x="605" y="${y + 2}" width="265" height="32" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+          <text x="737" y="${y + 22}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#064e3b">${actionShort}</text>
+        `;
+      });
+
+      container.innerHTML = `
+        <svg viewBox="0 0 890 ${svgH}" class="w-full h-auto">
+          ${branches}
+          <!-- Core Root Node -->
+          <rect x="18" y="${centerY - 34}" width="218" height="68" rx="16" fill="#4f46e5"/>
+          <text x="127" y="${centerY - 6}" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">${rootLabel}</text>
+          <text x="127" y="${centerY + 15}" text-anchor="middle" font-size="10" font-weight="500" fill="#c7d2fe">${problemLabel}</text>
+        </svg>
+      `;
+    }
+
+    function adjustMindmapZoom(delta) {
+      appState.mindmapZoom = Math.min(1.5, Math.max(0.7, +(appState.mindmapZoom + delta).toFixed(2)));
+      const el = document.getElementById('mindmap-container');
+      el.style.transform = `scale(${appState.mindmapZoom})`;
+      document.getElementById('mindmap-zoom-label').textContent = `${Math.round(appState.mindmapZoom * 100)}%`;
+    }
+
+    function resetMindmapZoom() {
+      appState.mindmapZoom = 1;
+      const el = document.getElementById('mindmap-container');
+      el.style.transform = 'scale(1)';
+      document.getElementById('mindmap-zoom-label').textContent = '100%';
+    }
+
+    function renderActionRoadmap(report) {
+      const list = document.getElementById('action-roadmap-list');
+      const doneCount = report.actions.filter((a) => a.done).length;
+      document.getElementById('action-progress-badge').textContent = `已完成 ${doneCount} / ${report.actions.length} 項`;
+
+      const pBadge = {
+        P0: 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 border-rose-200 dark:border-rose-800',
+        P1: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+        P2: 'bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300 border-sky-200 dark:border-sky-800'
+      };
+
+      list.innerHTML = report.actions.map((act, idx) => `
+        <div onclick="toggleActionItem(${idx})" class="cursor-pointer rounded-xl border p-4 transition-all flex items-start gap-3.5 ${act.done ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800/60 opacity-75' : 'bg-slate-50/70 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+          <input type="checkbox" ${act.done ? 'checked' : ''} onclick="event.stopPropagation(); toggleActionItem(${idx})" class="mt-1 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+          <div class="flex-1 space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-extrabold border ${pBadge[act.priority]}">${act.priority}</span>
+              <h4 class="font-bold text-sm ${act.done ? 'line-through text-slate-400' : 'text-slate-900 dark:text-white'}">${act.title}</h4>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${act.detail}</p>
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-lg">
+              <span>📈 量化驗收 KPI：${act.kpi}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleActionItem(idx) {
+      if (!appState.currentReport) return;
+      appState.currentReport.actions[idx].done = !appState.currentReport.actions[idx].done;
+      renderActionRoadmap(appState.currentReport);
+    }
+
+    function renderRisksAndAdvice(report) {
+      const container = document.getElementById('risk-warnings-container');
+      container.innerHTML = report.risks.map((r) => `
+        <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/60 space-y-1">
+          <div class="text-xs font-bold text-rose-800 dark:text-rose-300">${r.title}</div>
+          <p class="text-xs text-rose-950/80 dark:text-rose-200/80 leading-relaxed">${r.desc}</p>
+        </div>
+      `).join('');
+      document.getElementById('advisor-tip-text').textContent = report.advisorTip;
+    }
+
+    // ---------------------------------------------------------
+    // 7. 55 Models Library & Dual-Mode Detail Modal
+    // ---------------------------------------------------------
+    function initLibraryAndSelectors() {
+      // Populate override dropdown
+      const select = document.getElementById('param-model-override');
+      BUSINESS_MODELS.forEach((m) => {
+        const opt = document.createElement('option');
+        opt.value = m.id;
+        opt.textContent = `${m.code} ${m.name} (${m.category})`;
+        select.appendChild(opt);
+      });
+
+      // Category pills
+      const catContainer = document.getElementById('category-filters');
+      catContainer.innerHTML = CATEGORIES.map((cat) => {
+        const active = appState.selectedCategory === cat;
+        return `
+          <button type="button" onclick="selectCategory('${cat}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${active ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300'}">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      renderModelsGrid();
+    }
+
+    function selectCategory(cat) {
+      appState.selectedCategory = cat;
+      initLibraryAndSelectors();
+    }
+
+    function filterLibrary() {
+      appState.searchQuery = document.getElementById('library-search').value.trim().toLowerCase();
+      renderModelsGrid();
+    }
+
+    function renderModelsGrid() {
+      const grid = document.getElementById('models-grid');
+      const filtered = BUSINESS_MODELS.filter((m) => {
+        const matchCat = appState.selectedCategory.startsWith('全部') || m.category === appState.selectedCategory;
+        const q = appState.searchQuery;
+        const matchSearch = !q ||
+          m.name.toLowerCase().includes(q) ||
+          m.en.toLowerCase().includes(q) ||
+          m.code.toLowerCase().includes(q) ||
+          m.analogy.toLowerCase().includes(q) ||
+          m.keywords.some((k) => k.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <p class="text-sm font-semibold text-slate-500">找不到符合條件的商業思維模型，請嘗試其他關鍵字。</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((m) => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <!-- Top Badge Row -->
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                ${m.code} • ${m.category}
+              </span>
+              <button type="button" onclick="openModelModal(${m.id}, 'example')" class="text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:underline">
+                💡 看白話案例圖
+              </button>
+            </div>
+
+            <!-- Title -->
+            <div>
+              <h3 class="font-extrabold text-base text-slate-900 dark:text-white">${m.name}</h3>
+              <p class="text-xs text-slate-400">${m.en}</p>
+            </div>
+
+            <!-- Embedded Concept Diagram SVG -->
+            <div onclick="openModelModal(${m.id}, 'framework')" class="cursor-pointer rounded-xl overflow-hidden hover:opacity-95 transition-opacity" title="點擊放大與切換白話案例圖">
+              ${renderConceptDiagramSVG(m, 'framework', false)}
+            </div>
+
+            <!-- One-sentence Plain Analogy -->
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl">
+              <span class="font-bold text-amber-600 dark:text-amber-400">白話圖解：</span>${m.analogy}
+            </p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <button type="button" onclick="openModelModal(${m.id}, 'framework')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+              模型詳情與案例
+            </button>
+            <button type="button" onclick="applyModelDirectly(${m.id})" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
+              套用分析 →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openActiveModelConcept() {
+      if (appState.currentReport && appState.currentReport.model) {
+        openModelModal(appState.currentReport.model.id, 'framework');
+      }
+    }
+
+    function openModelModal(modelId, defaultMode = 'framework') {
+      const model = BUSINESS_MODELS.find((m) => m.id === modelId);
+      if (!model) return;
+      appState.modalModelId = modelId;
+      appState.modalDiagramMode = defaultMode;
+
+      document.getElementById('modal-model-id').textContent = `${model.code} ${model.category}`;
+      document.getElementById('modal-model-title').textContent = `${model.name}（${model.en}）`;
+      document.getElementById('modal-model-analogy').textContent = model.analogy;
+      document.getElementById('modal-model-desc').textContent = model.desc;
+      document.getElementById('modal-model-usecase').textContent = model.usecase;
+
+      document.getElementById('modal-apply-btn').onclick = () => {
+        closeModelModal();
+        applyModelDirectly(modelId);
+      };
+
+      updateModalDiagramView();
+      const modal = document.getElementById('model-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setModalDiagramMode(mode) {
+      appState.modalDiagramMode = mode;
+      updateModalDiagramView();
+    }
+
+    function updateModalDiagramView() {
+      const model = BUSINESS_MODELS.find((m) => m.id === appState.modalModelId);
+      if (!model) return;
+      const mode = appState.modalDiagramMode;
+
+      const btnF = document.getElementById('btn-diagram-framework');
+      const btnE = document.getElementById('btn-diagram-example');
+      if (mode === 'framework') {
+        btnF.className = 'px-3 py-1.5 rounded-md text-xs font-bold bg-indigo-600 text-white transition-all';
+        btnE.className = 'px-3 py-1.5 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all';
+      } else {
+        btnE.className = 'px-3 py-1.5 rounded-md text-xs font-bold bg-amber-500 text-white transition-all';
+        btnF.className = 'px-3 py-1.5 rounded-md text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition-all';
+      }
+
+      document.getElementById('modal-diagram-container').innerHTML = renderConceptDiagramSVG(model, mode, true);
+    }
+
+    function closeModelModal() {
+      const modal = document.getElementById('model-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function applyModelDirectly(modelId) {
+      switchTab('diagnosis');
+      document.getElementById('param-model-override').value = String(modelId);
+      if (!document.getElementById('problem-input').value.trim()) {
+        document.getElementById('problem-input').value = SCENARIO_PRESETS.saas.problem;
+      }
+      runDiagnosis();
+    }
+
+    // ---------------------------------------------------------
+    // 8. History Archive & Export Utilities
+    // ---------------------------------------------------------
+    function renderHistoryList() {
+      const container = document.getElementById('history-list');
+      if (appState.history.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <p class="text-sm text-slate-500">目前尚無歷史策略檔案，請前往「AI 策略診斷室」生成您的第一份報告！</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = appState.history.map((h, idx) => {
+        const doneCount = h.actions.filter((a) => a.done).length;
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="px-2.5 py-0.5 rounded-full font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                  ${h.model.code} ${h.model.name}
+                </span>
+                <span class="text-slate-400">生成時間 ${h.timestamp}</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 line-clamp-2">${escapeHtml(h.problem)}</p>
+              <div class="text-xs text-slate-500">
+                產業：${h.industry} • 行動進度：${doneCount}/${h.actions.length}
+              </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <button type="button" onclick="loadHistoryItem(${idx})" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
+                載入檢視圖譜
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function loadHistoryItem(idx) {
+      const item = appState.history[idx];
+      if (!item) return;
+      switchTab('diagnosis');
+      document.getElementById('problem-input').value = item.problem;
+      applyAnalysisResult(item, false);
+      showToast(`已載入【${item.model.name}】歷史策略檔案`, 'info');
+    }
+
+    function generateMarkdownText(report) {
+      return [
+        `# LeoAiMindSet 商業策略診斷報告 — ${report.model.name} (${report.model.en})`,
+        ``,
+        `- **適用產業**：${report.industry}`,
+        `- **目標客群**：${report.audience}`,
+        `- **分析深度**：${report.depth}`,
+        `- **核心商業問題**：${report.problem}`,
+        ``,
+        `## 1. 結構化策略維度拆解`,
+        ...report.canvasBlocks.map((b, i) => `### ${i + 1}. ${b.title}\n- **策略洞察**：${b.insight}\n- **行動聚焦**：${b.action}`),
+        ``,
+        `## 2. 行動路線圖與量化 KPI`,
+        ...report.actions.map((a) => `- [${a.done ? 'x' : ' '}] **[${a.priority}] ${a.title}**：${a.detail}（KPI：${a.kpi}）`),
+        ``,
+        `## 3. 決策盲點與風險預警`,
+        ...report.risks.map((r) => `- **${r.title}**：${r.desc}`),
+        ``,
+        `> 💡 **顧問破局心法**：${report.advisorTip}`
+      ].join('\n');
+    }
+
+    function copyMarkdownReport() {
+      if (!appState.currentReport) return;
+      const md = generateMarkdownText(appState.currentReport);
+      const textarea = document.createElement('textarea');
+      textarea.value = md;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製完整 Markdown 策略報告至剪貼簿！', 'success');
+      } catch (err) {
+        showToast('複製失敗，請改用下載 .md 檔案', 'warning');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function downloadMarkdownReport() {
+      if (!appState.currentReport) return;
+      const md = generateMarkdownText(appState.currentReport);
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `LeoAiMindSet_${appState.currentReport.model.name}.md`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已開始下載 Markdown 策略報告 (.md)', 'success');
+    }
+
+    // ---------------------------------------------------------
+    // 9. Initialize App & Load Live Showcase on Window Load
+    // ---------------------------------------------------------
+    window.onload = function () {
+      initLibraryAndSelectors();
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+      // Pre-load SaaS showcase so Preview immediately displays full interactive results
+      const preset = SCENARIO_PRESETS.saas;
+      document.getElementById('problem-input').value = preset.problem;
+      document.getElementById('param-industry').value = preset.industry;
+      document.getElementById('param-audience').value = preset.audience;
+      document.getElementById('param-depth').value = preset.depth;
+      const ranked = rankModelsForProblem(preset.problem, preset.industry, preset.audience, 'auto');
+      appState.recommendations = ranked;
+      appState.diagnosisSummary = buildDiagnosisSummary(preset.problem, preset.industry, preset.audience, ranked[0]);
+      renderRecommendations(ranked);
+      const report = generateStrategyReport(ranked[0].model, preset.problem, preset.industry, preset.audience, preset.depth);
+      applyAnalysisResult(report, true);
+      document.getElementById('recommendations-section').classList.remove('hidden');
+      document.getElementById('result-canvas-section').classList.remove('hidden');
+    };
+  </script>
+</body>
+</html>
